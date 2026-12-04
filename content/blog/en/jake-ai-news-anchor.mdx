@@ -30,9 +30,9 @@ A request hits `POST /say` or `POST /scenario`. The server splits the text into 
 
 From there the server fans out:
 
-- A WebSocket drives the OBS Browser Source named "Jake Browser" — `jake.js` and three.js, opened as `?view=1&transparent` at 854×480 and 24 fps, so the studio background shows through.
-- The voice does not go through that Browser Source. It is mixed in memory, encoded as AAC 96k, and sent as MPEG-TS to `udp://127.0.0.1:9999`, where an OBS Media Source named "Jake Voice" picks it up.
-- `obs-websocket` sets the lower third and the background URL, and switches the program scene when a line asks for it.
+- **Picture:** a WebSocket drives the three.js page (`jake.js`) inside an OBS Browser Source called "Jake Browser". It renders at 854×480 and 24 fps with a transparent background, so the studio shows through.
+- **Voice:** audio skips the Browser Source. The server mixes it in memory, encodes it as AAC, and streams it over local UDP to an OBS Media Source called "Jake Voice".
+- **Studio control:** `obs-websocket` sets the lower third and background page, and switches the program scene when a line asks for it.
 
 The talking scenes reuse those inputs: **News Studio** (Jake in front of the desk), **News Two Column** (Jake left, a TV frame right), and **News Fullscreen** (page full-frame, Jake in the corner). The default lower third is "Jake — AI host".
 

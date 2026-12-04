@@ -48,8 +48,9 @@ Public site for Ali Ghorbani showcasing 12+ years of full-stack experience, outc
 
 - **Build:** Static generation (`generateStaticParams`) for known routes
 - **Runtime:** `unstable_cache` with 15-minute revalidate (backup) + on-demand via webhooks (production)
-- **Incremental cache:** Cloudflare KV (`CACHE` binding in `wrangler.jsonc`)
+- **Incremental cache (optional):** Cloudflare KV (`CACHE` binding) improves performance but is not required
 - **Fallback:** Committed yaml files ensure resilience when NocoDB is down or over quota
+- **Without KV:** Pages still work with 15-minute revalidation and yaml fallback; KV is a performance optimization
 
 ## Local Development
 
@@ -183,14 +184,16 @@ Configure these in **GitHub Settings → Secrets and variables → Actions**:
 
 Create these in your Cloudflare account:
 
-**KV Namespaces** (for Next.js incremental cache):
+**KV Namespaces (optional performance optimization)**:
+
+The site works without KV. To enable the incremental cache:
 
 ```bash
-wrangler kv:namespace create CACHE --preview
-wrangler kv:namespace create CACHE --env production
+wrangler kv namespace create CACHE --preview
+wrangler kv namespace create CACHE --env production
 ```
 
-Update `wrangler.jsonc` with the actual KV namespace IDs (replace `preview_id_placeholder` and `production_id_placeholder`).
+Then uncomment the `kv_namespaces` blocks in `wrangler.jsonc` and replace placeholder IDs with actual namespace IDs.
 
 **Workers + Custom Domains:**
 

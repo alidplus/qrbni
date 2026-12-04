@@ -32,6 +32,13 @@ if (!TOKEN) {
   process.exit(1);
 }
 
+let retryCount = 0;
+const MAX_RETRIES = 3;
+
+async function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 async function api(method, pathname, body) {
   const res = await fetch(`${BASE_URL}${pathname}`, {
     method,
@@ -49,11 +56,36 @@ async function api(method, pathname, body) {
     data = text;
   }
   if (!res.ok) {
-    throw new Error(
+    const error = new Error(
       `${method} ${pathname} → ${res.status}: ${typeof data === "string" ? data : JSON.stringify(data)}`,
     );
+    error.status = res.status;
+    error.data = data;
+    throw error;
   }
   return data;
+}
+
+async function apiWithRetry(method, pathname, body) {
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      return await api(method, pathname, body);
+    } catch (err) {
+      const isThrottle = err.status === 429 || (err.data && 
+        (err.data.message?.includes("ThrottlerException") || 
+         err.data.message?.includes("Too Many Requests")));
+      const isQuota = err.status === 403 && err.data?.message?.includes("PLAN_LIMIT");
+      
+      if ((isThrottle || isQuota) && attempt < MAX_RETRIES) {
+        const backoff = Math.pow(2, attempt) * 1000; // 1s, 2s, 4s
+        console.warn(`⚠ NocoDB ${isQuota ? 'quota limit' : 'throttle'} hit, retrying in ${backoff}ms (attempt ${attempt + 1}/${MAX_RETRIES})...`);
+        retryCount++;
+        await sleep(backoff);
+        continue;
+      }
+      throw err;
+    }
+  }
 }
 
 async function listAll(tableTitle) {
@@ -61,7 +93,7 @@ async function listAll(tableTitle) {
   const out = [];
   let offset = 0;
   for (;;) {
-    const data = await api(
+    const data = await apiWithRetry(
       "GET",
       `/api/v2/tables/${tableId}/records?limit=200&offset=${offset}`,
     );
@@ -80,7 +112,7 @@ async function listAll(tableTitle) {
 async function createRows(tableTitle, records) {
   if (!records.length) return [];
   const tableId = ids[tableTitle];
-  const created = await api("POST", `/api/v2/tables/${tableId}/records`, records);
+  const created = await apiWithRetry("POST", `/api/v2/tables/${tableId}/records`, records);
   const list = Array.isArray(created) ? created : [created];
   console.log(`+ ${tableTitle}: ${list.length}`);
   return list;
@@ -90,7 +122,7 @@ async function updateRows(tableTitle, records) {
   if (!records.length) return [];
   const tableId = ids[tableTitle];
   // NocoDB v2 update expects Id on each record
-  const updated = await api("PATCH", `/api/v2/tables/${tableId}/records`, records);
+  const updated = await apiWithRetry("PATCH", `/api/v2/tables/${tableId}/records`, records);
   const list = Array.isArray(updated) ? updated : [updated];
   console.log(`~ ${tableTitle}: ${list.length}`);
   return list;
@@ -107,7 +139,9 @@ const servicesDoc = loadYaml(
   fs.readFileSync(path.join(ROOT, "content/services.yaml"), "utf8"),
 );
 
-const profiles = await listAll("Profile");
+// Wrap main sync logic to handle NocoDB errors gracefully
+async function syncContent() {
+  const profiles = await listAll("Profile");
 const profile = profiles[0];
 if (!profile?.Id) throw new Error("No Profile row — run seed first");
 const profileId = profile.Id;
@@ -212,7 +246,7 @@ const profileId = profile.Id;
   await updateRows("ExperienceHighlight", highlightPatch);
   await createRows("ExperienceHighlight", highlightCreate);
   if (highlightDeleteIds.length) {
-    await api("DELETE", `/api/v2/tables/${ids.ExperienceHighlight}/records`, {
+    await apiWithRetry("DELETE", `/api/v2/tables/${ids.ExperienceHighlight}/records`, {
       Id: highlightDeleteIds,
     });
     console.log(`- ExperienceHighlight: ${highlightDeleteIds.length}`);
@@ -330,3 +364,29 @@ const profileId = profile.Id;
 }
 
 console.log("Content sync complete.");
+}
+
+// Run with error handling
+try {
+  await syncContent();
+  if (retryCount > 0) {
+    console.log(`\n✓ Sync completed with ${retryCount} throttle retries`);
+  }
+  process.exit(0);
+} catch (err) {
+  const isThrottle = err.status === 429 || (err.data && 
+    (err.data.message?.includes("ThrottlerException") || 
+     err.data.message?.includes("Too Many Requests")));
+  const isQuota = err.status === 403 && err.data?.message?.includes("PLAN_LIMIT");
+  
+  if (isThrottle || isQuota) {
+    console.error(`\n⚠ WARNING: NocoDB ${isQuota ? 'quota limit' : 'rate limit'} exceeded after ${MAX_RETRIES} retries.`);
+    console.error(`Content sync incomplete. The site will use yaml fallback for missing data.`);
+    console.error(`Error: ${err.message}`);
+    // Non-fatal exit: warn but don't fail CI
+    process.exit(0);
+  } else {
+    console.error(`\n✗ Sync failed:`, err.message);
+    process.exit(1);
+  }
+}

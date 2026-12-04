@@ -11,6 +11,7 @@ import {
   type ServiceResponse,
 } from "@/server/nocodb";
 import type { Locale } from "@/i18n/config";
+import { shouldUseYamlFallback } from "@/server/cms-config";
 
 export type ServiceOffering = {
   id: number;
@@ -57,6 +58,11 @@ function sleep(ms: number) {
 
 /** Active services grouped by category, with EN fallback for missing FA copy. */
 export async function listServiceCatalog(locale: Locale): Promise<ServiceCategoryGroup[]> {
+  // Skip NocoDB if yaml-only mode (saves API quota, faster builds)
+  if (shouldUseYamlFallback()) {
+    return [];
+  }
+
   return unstable_cache(
     async () => {
       configureNocoClient();

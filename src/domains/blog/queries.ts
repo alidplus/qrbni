@@ -5,6 +5,7 @@ import {
   type BlogPostResponse,
 } from "@/server/nocodb";
 import type { Locale } from "@/i18n/config";
+import { shouldUseYamlFallback } from "@/server/cms-config";
 
 export type BlogListItem = {
   id: number;
@@ -16,6 +17,11 @@ export type BlogListItem = {
 
 /** Published posts for a locale (no EN fallback — posts are locale-specific). */
 export async function listPublishedPosts(locale: Locale): Promise<BlogListItem[]> {
+  // Skip NocoDB if yaml-only mode (saves API quota, faster builds)
+  if (shouldUseYamlFallback()) {
+    return [];
+  }
+
   return unstable_cache(
     async () => {
       configureNocoClient();

@@ -146,6 +146,8 @@ jobs:
 
       - name: Build OpenNext
         run: npx opennextjs-cloudflare build
+        env:
+          SKIP_NOCODB_IN_BUILD: 1
 
       - name: Deploy Worker
         run: |

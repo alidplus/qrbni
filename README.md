@@ -180,6 +180,27 @@ Configure these in **GitHub Settings → Secrets and variables → Actions**:
 
 - `NOCODB_BASE_URL` (defaults to `https://app.nocodb.com` if omitted)
 
+### CMS Source Control
+
+The site can operate in **two modes** to manage NocoDB API quota (Free plan: 1,000 calls/month):
+
+#### 1. Auto-detect (default)
+- Uses NocoDB when `NOCODB_API_TOKEN` is set
+- Falls back to yaml files when token is missing or NocoDB returns errors (403 quota, 429 throttle, network failures)
+- **CI builds automatically skip NocoDB** when `SKIP_NOCODB_IN_BUILD=1` is set (saves ~200+ API calls per build)
+
+#### 2. Force yaml-only mode
+Set `CMS_SOURCE=yaml` to skip NocoDB entirely and always use committed yaml files:
+```bash
+CMS_SOURCE=yaml npm run build
+```
+
+**Benefits of yaml fallback:**
+- Zero API calls during builds (saves quota)
+- Faster builds (no network round-trips)
+- Works offline
+- Pages never show empty state when NocoDB is over quota
+
 ### Required Cloudflare Resources
 
 Create these in your Cloudflare account:

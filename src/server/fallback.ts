@@ -1,15 +1,15 @@
 /**
- * Fallback data loader — reads from committed cv.yaml and content/services.yaml
- * when NocoDB is unavailable or over quota.
+ * Fallback data loader — reads from pre-compiled fallback-data.ts (generated
+ * from cv.yaml and services.yaml at build time) when NocoDB is unavailable or
+ * over quota.
  *
  * This ensures pages never render blank even when the CMS is down.
+ * Workers don't have fs access, so yaml is compiled to JSON at build time.
  */
 
-import fs from "fs";
-import path from "path";
-import { load as yamlLoad } from "js-yaml";
 import type { Locale } from "@/i18n/config";
 import type { ExperienceEntry } from "@/domains/cv";
+import { cvData, servicesData } from "./fallback-data";
 
 type CvData = {
   basics: {
@@ -48,26 +48,7 @@ type ServicesData = {
   }>;
 };
 
-let cvDataCache: CvData | null = null;
-let servicesDataCache: ServicesData | null = null;
-
-function loadCvYaml(): CvData {
-  if (cvDataCache) return cvDataCache;
-
-  const cvPath = path.join(process.cwd(), "cv.yaml");
-  const content = fs.readFileSync(cvPath, "utf8");
-  cvDataCache = yamlLoad(content) as CvData;
-  return cvDataCache;
-}
-
-function loadServicesYaml(): ServicesData {
-  if (servicesDataCache) return servicesDataCache;
-
-  const servicesPath = path.join(process.cwd(), "content", "services.yaml");
-  const content = fs.readFileSync(servicesPath, "utf8");
-  servicesDataCache = yamlLoad(content) as ServicesData;
-  return servicesDataCache;
-}
+// No need for runtime file loading - data is pre-compiled at build time
 
 /**
  * Fallback experience timeline from cv.yaml
@@ -77,7 +58,7 @@ export function getFallbackExperience(
   limit = 50,
 ): ExperienceEntry[] {
   try {
-    const data = loadCvYaml();
+    const data = cvData as unknown as CvData;
 
     return (data.experience || [])
       .slice(0, limit)
@@ -115,7 +96,7 @@ export function getFallbackExperience(
  */
 export function getFallbackServices(locale: Locale) {
   try {
-    const data = loadServicesYaml();
+    const data = servicesData as unknown as ServicesData;
 
     return (data.categories || []).map((cat, catIndex) => ({
       id: catIndex + 1,

@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build --webpack",
+    "build": "npm run generate-fallback-data && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
@@ -22,7 +22,9 @@
     "nocodb:openapi": "node scripts/nocodb/generate-openapi.mjs",
     "nocodb:sdk": "npm run nocodb:openapi && npm run codegen",
     "nocodb:webhooks": "node scripts/nocodb/configure-webhooks.mjs",
-    "seo:smoke": "node scripts/seo/crawler-smoke.mjs"
+    "seo:smoke": "node scripts/seo/crawler-smoke.mjs",
+    "test-fallback": "node scripts/test-fallback.mjs",
+    "generate-fallback-data": "node scripts/generate-fallback-data.mjs"
   },
   "dependencies": {
     "@hey-api/client-fetch": "^0.13.1",

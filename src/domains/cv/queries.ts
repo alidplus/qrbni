@@ -10,6 +10,7 @@ import {
   type ExperienceResponse,
 } from "@/server/nocodb";
 import type { Locale } from "@/i18n/config";
+import { shouldUseYamlFallback } from "@/server/cms-config";
 
 /**
  * Domain read helpers — server-only (Hey API SDK).
@@ -30,6 +31,11 @@ export async function getSiteSettings() {
 }
 
 export async function listExperiences(limit = 50) {
+  // Skip NocoDB if yaml-only mode (saves API quota, faster builds)
+  if (shouldUseYamlFallback()) {
+    return [];
+  }
+
   return unstable_cache(
     async () => {
       configureNocoClient();
@@ -80,6 +86,11 @@ export async function listExperienceTimeline(
   locale: Locale,
   limit = 50,
 ): Promise<ExperienceEntry[]> {
+  // Skip NocoDB if yaml-only mode (saves API quota, faster builds)
+  if (shouldUseYamlFallback()) {
+    return [];
+  }
+
   return unstable_cache(
     async () => {
       configureNocoClient();

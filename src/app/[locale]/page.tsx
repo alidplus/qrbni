@@ -18,8 +18,7 @@ import {
 import { JsonLdScript } from "@/ui/molecules/JsonLd";
 import { HomeSplitPin } from "@/ui/templates/HomeSplitPin";
 
-/** Request-time CMS — avoid build-time NocoDB fan-out / 429 timeouts. */
-export const dynamic = "force-dynamic";
+export const revalidate = 900; // 15 minutes; on-demand via webhooks in production
 
 type Props = {
   params: Promise<{ locale: string }>;

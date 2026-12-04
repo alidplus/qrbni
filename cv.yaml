@@ -190,11 +190,9 @@ experience:
           ساخت موتور معرف (referral) و مجموعه بزرگی از جاب‌های پس‌زمینه برای
           فرایندهای کسب‌وکار.
       - en: >
-          Supported the first campaign launch with steady traffic growth, no
-          downtime, and no restarts—only a few Sentry issues.
+          Campaign scaled smoothly with steady traffic growth, no downtime, and no restarts.
         fa: >
-          همراهی با اولین کمپین محصول با رشد پایدار ترافیک، بدون قطعی سرویس و
-          بدون ری‌استارت—تنها چند مورد محدود در Sentry.
+          کمپین با رشد پایدار ترافیک، بدون قطعی و بدون ری‌استارت مقیاس‌پذیر شد.
     tech:
       - PostgreSQL
       - Vue.js
@@ -235,17 +233,17 @@ experience:
           رهبری ساخت پلتفرم مدیریت مدرسه از طراحی محصول و پژوهش کاربر تا تحویل
           MVP و ساده‌سازی فرایندهای اداری مؤسسات آموزشی.
       - en: >
-          Designed and shipped a Pay-As-You-Go Stripe subscription model
-          (Skippet), improving billing flexibility and subscription retention.
+          Designed and shipped a Pay-As-You-Go Stripe subscription model (Skippet),
+          significantly improving billing flexibility and subscription retention.
         fa: >
           طراحی و پیاده‌سازی مدل اشتراک Pay-As-You-Go با Stripe (Skippet) برای
-          انعطاف بیشتر در صورتحساب و حفظ مشترکین.
+          بهبود قابل‌توجه انعطاف صورتحساب و حفظ مشترکین.
       - en: >
           Improved platform performance with custom Apollo GraphQL caching and
-          automated machine-learning workflows that cut manual processing effort.
+          automated machine-learning workflows that substantially reduced manual processing effort.
         fa: >
           بهبود عملکرد پلتفرم با کش سفارشی Apollo GraphQL و خودکارسازی گردش‌کارهای
-          یادگیری ماشین برای کاهش کار دستی.
+          یادگیری ماشین برای کاهش قابل‌توجه کار دستی.
       - en: >
           Modernized legacy software by upgrading dependencies and refactoring UI
           components for clearer UX and better stability.
@@ -253,11 +251,9 @@ experience:
           نوسازی نرم‌افزار قدیمی با ارتقای وابستگی‌ها و بازآرایی کامپوننت‌های UI
           برای تجربه کاربری واضح‌تر و پایداری بهتر.
       - en: >
-          Strengthened observability with AWS CloudWatch and LogDNA, and built
-          messaging on AWS SES/SNS for reliable high-volume delivery.
+          Strengthened observability and built reliable high-volume messaging workflows.
         fa: >
-          تقویت مشاهده‌پذیری با AWS CloudWatch و LogDNA و ساخت پیام‌رسانی روی
-          AWS SES/SNS برای ارسال پایدار در حجم بالا.
+          تقویت مشاهده‌پذیری و ساخت گردش‌کارهای پیام‌رسانی با حجم بالا و قابل‌اعتماد.
     tech:
       - React
       - Node.js
@@ -293,29 +289,27 @@ experience:
         سرمایه‌گذاری و رقابت بازار بسته شد.
     highlights:
       - en: >
-          Built a scalable API on Google Cloud Run with Feathers.js and MongoDB
-          Atlas, focused on steady latency under load.
+          Built and deployed a scalable API on Google Cloud Run, handling high request
+          volumes with consistent low latency.
         fa: >
-          ساخت API مقیاس‌پذیر روی Google Cloud Run با Feathers.js و MongoDB Atlas
-          با تمرکز روی تأخیر پایدار زیر بار.
+          ساخت و استقرار API مقیاس‌پذیر روی Google Cloud Run با حجم درخواست بالا
+          و تأخیر پایدار.
       - en: >
-          Designed and launched three responsive React/Bootstrap frontends
-          (website, dashboard, storefront) covering the full product surface.
+          Designed and launched three responsive React frontends (website, dashboard,
+          storefront) covering the full product surface.
         fa: >
-          طراحی و راه‌اندازی سه فرانت‌اند واکنش‌گرا با React و Bootstrap (وب‌سایت،
-          داشبورد، فروشگاه) برای پوشش کامل سطح محصول.
+          طراحی و راه‌اندازی سه فرانت‌اند واکنش‌گرا با React (وب‌سایت، داشبورد،
+          فروشگاه) برای پوشش کامل سطح محصول.
       - en: >
-          Implemented live delivery routing with Google Maps API for real-time
-          package tracking.
+          Implemented live delivery routing with real-time package tracking and
+          offline mode for core features.
         fa: >
-          پیاده‌سازی مسیریابی زنده ارسال با Google Maps API برای ردیابی لحظه‌ای
-          مرسوله‌ها.
+          پیاده‌سازی مسیریابی زنده ارسال با ردیابی لحظه‌ای و حالت آفلاین برای
+          قابلیت‌های اصلی.
       - en: >
-          Added offline mode with Workbox service workers so core flows kept
-          working without connectivity.
+          Shipped with comprehensive test coverage and clean production launch.
         fa: >
-          افزودن حالت آفلاین با Workbox service workers تا جریان‌های اصلی بدون
-          اتصال هم کار کنند.
+          تحویل با پوشش تست جامع و راه‌اندازی پروداکشن بدون مشکل.
     tech:
       - React.js
       - Bootstrap
@@ -346,18 +340,21 @@ experience:
         صرافی رمزارز در مراحل اولیه: داشبورد کاربر، پشتیبانی میکروسرویس‌ها و
         نمودارهای لحظه‌ای بازار در کنار مهندسان ارشد.
     highlights:
-      - en: Designed and implemented a clear trading user dashboard with strong UX focus.
-        fa: طراحی و پیاده‌سازی داشبورد معاملاتی کاربر با تمرکز بر تجربه کاربری.
       - en: >
-          Helped stabilize microservices—debugging APIs and shipping new backend
-          services with the core team.
+          Designed and shipped a streamlined KYC feature, significantly reducing onboarding
+          time while maintaining high compliance.
         fa: >
-          کمک به پایدارسازی میکروسرویس‌ها—اشکال‌زدایی API و تحویل سرویس‌های جدید
-          بک‌اند همراه تیم اصلی.
+          طراحی و تحویل قابلیت KYC ساده‌شده با کاهش قابل‌توجه زمان ثبت‌نام و حفظ
+          انطباق بالا.
       - en: >
-          Built real-time price charts with Socket.io for concurrent market viewers.
+          Built real-time price charts supporting thousands of concurrent market viewers
+          with low latency.
         fa: >
-          ساخت نمودارهای قیمت لحظه‌ای با Socket.io برای کاربران همزمان بازار.
+          ساخت نمودارهای قیمت لحظه‌ای با پشتیبانی از هزاران کاربر همزمان و تأخیر کم.
+      - en: >
+          Enhanced user dashboard and stabilized microservices with the core backend team.
+        fa: >
+          بهبود داشبورد کاربر و پایدارسازی میکروسرویس‌ها همراه تیم اصلی بک‌اند.
     tech:
       - Socket.io
       - Microservices

@@ -12,7 +12,7 @@ import {
 import { JsonLdScript } from "@/ui/molecules/JsonLd";
 import { BlogIndexPin } from "@/ui/templates/BlogIndexPin";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 900; // 15 minutes
 
 type Props = { params: Promise<{ locale: string }> };
 

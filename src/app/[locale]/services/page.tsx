@@ -14,7 +14,7 @@ import {
 import { JsonLdScript } from "@/ui/molecules/JsonLd";
 import { ServicesPin } from "@/ui/templates/ServicesPin";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 900; // 15 minutes
 
 type Props = { params: Promise<{ locale: string }> };
 

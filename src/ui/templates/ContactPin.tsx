@@ -64,7 +64,7 @@ const copy: Record<Locale, Copy> = {
 
 type Props = {
   locale: Locale;
-  siteKey: string;
+  siteKey?: string;
   privacyOpen?: boolean;
 };
 

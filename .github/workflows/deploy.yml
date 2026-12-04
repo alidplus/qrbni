@@ -19,11 +19,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      NOCODB_BASE_URL: ${{ vars.NOCODB_BASE_URL }}
-      NOCODB_API_TOKEN: ${{ secrets.NOCODB_API_TOKEN }}
       TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
       TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
-      REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       # Prefer IPv4 — some runners hit flaky IPv6 paths to api.cloudflare.com
@@ -81,16 +78,10 @@ jobs:
           } >> "$GITHUB_ENV"
           echo "Cloudflare account id length=${#account}; token length=${#token}"
 
-      - name: Default NocoDB base URL
-        run: |
-          if [ -z "${NOCODB_BASE_URL}" ]; then
-            echo "NOCODB_BASE_URL=https://app.nocodb.com" >> "$GITHUB_ENV"
-          fi
-
       - name: Check required app secrets
         run: |
           missing=()
-          for key in NOCODB_API_TOKEN TURNSTILE_SITE_KEY TURNSTILE_SECRET REVALIDATE_SECRET; do
+          for key in TURNSTILE_SITE_KEY TURNSTILE_SECRET; do
             if [ -z "${!key}" ]; then
               missing+=("$key")
             fi
@@ -170,16 +161,13 @@ jobs:
 
       - name: Sync Worker secrets
         run: |
-          # NOCODB_BASE_URL stays a wrangler var — cannot also be a secret (CF 10053).
           # TELEGRAM_* are production-only (never synced to preview).
           export DEPLOY_TARGET="${{ steps.target.outputs.env }}"
           python3 - <<'PY' > /tmp/worker-secrets.json
           import json, os
           keys = [
-              "NOCODB_API_TOKEN",
               "TURNSTILE_SITE_KEY",
               "TURNSTILE_SECRET",
-              "REVALIDATE_SECRET",
           ]
           payload = {k: os.environ[k] for k in keys}
           if os.environ.get("DEPLOY_TARGET") == "production":
@@ -196,22 +184,6 @@ jobs:
             npx wrangler secret bulk /tmp/worker-secrets.json --env=""
           fi
           rm -f /tmp/worker-secrets.json
-
-      - name: Bust CMS caches after secrets
-        # Deploy can race ahead of secret sync; empty CMS HTML must not stick.
-        run: |
-          sleep 5
-          url="${{ steps.target.outputs.url }}"
-          code="$(curl -sS -o /tmp/revalidate.json -w '%{http_code}' \
-            -X POST "${url}/api/revalidate" \
-            -H "Authorization: Bearer ${REVALIDATE_SECRET}" \
-            -H "Content-Type: application/json" \
-            -d '{"tags":["cv","experience","services","blog","settings"]}')"
-          echo "revalidate ${url} HTTP ${code}"
-          cat /tmp/revalidate.json || true
-          if [ "$code" != "200" ]; then
-            echo "Warning: post-deploy revalidate failed (non-fatal)"
-          fi
 
       - name: Deployment summary
         run: |

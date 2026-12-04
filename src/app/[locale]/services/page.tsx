@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
-import { listServiceCatalog } from "@/domains/services";
-import { loadCms } from "@/server/cms";
-import { getFallbackServices } from "@/server/fallback";
+import { getServicesCatalog } from "@/lib/yaml-data";
 import {
   breadcrumbJsonLd,
   localeAlternates,
@@ -13,8 +11,6 @@ import {
 } from "@/server/seo";
 import { JsonLdScript } from "@/ui/molecules/JsonLd";
 import { ServicesPin } from "@/ui/templates/ServicesPin";
-
-export const revalidate = 900; // 15 minutes
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -43,12 +39,7 @@ export default async function ServicesPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const catalog = await loadCms(
-    `service-catalog:${locale}`,
-    () => listServiceCatalog(locale),
-    [],
-    () => getFallbackServices(locale),
-  );
+  const catalog = getServicesCatalog(locale);
 
   const offerings = catalog.flatMap((group) =>
     group.services.map((s) => ({

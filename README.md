@@ -2,19 +2,18 @@
 
 **Ali Ghorbani's personal site** — CV, services, blog, and contact.
 
-Public site for Ali Ghorbani showcasing 12+ years of full-stack experience, outcome-led services, and technical writing. Built for fast, cacheable delivery with bilingual support (EN/FA, RTL) and a resilient architecture that works even when the CMS is unavailable.
+Public site showcasing 12+ years of full-stack experience, outcome-led services, and technical writing. Built for fast, static delivery with bilingual support (EN/FA, RTL) and 100% file-based content.
 
 **Live:** [qrbni.dev](https://qrbni.dev) (apex) · [preview.qrbni.dev](https://preview.qrbni.dev)
 
 ## Stack
 
-- **Framework:** [Next.js 16](https://nextjs.org/) App Router (React 19, Server Components, SSG/ISR)
+- **Framework:** [Next.js 16](https://nextjs.org/) App Router (React 19, Server Components, Static Generation)
+- **Content:** File-based (`cv.yaml`, `services.yaml`, MDX blog)
 - **UI:** Tailwind CSS 4, Pragmatic Atomic Design, "Redline Pin-up" design system (by Impeccable)
-- **CMS:** [NocoDB](https://nocodb.com/) via REST API (server-only)
-- **API Client:** [Hey API](https://heyapi.dev/) OpenAPI TypeScript SDK (committed, generated locally)
 - **Host:** [Cloudflare Workers](https://workers.cloudflare.com/) via [OpenNext](https://opennext.js.org/cloudflare)
 - **i18n:** `/en` (English) + `/fa` (Persian, RTL); `/` → `/en`
-- **Cache:** Cloudflare KV for Next.js incremental cache (ISR, `unstable_cache`, `revalidateTag`)
+- **Blog:** MDX with frontmatter, RSS feed
 - **Turnstile:** Cloudflare Turnstile protects contact form
 - **Analytics:** Simple Analytics (privacy-first, no cookies)
 - **Package Manager:** npm
@@ -22,35 +21,35 @@ Public site for Ali Ghorbani showcasing 12+ years of full-stack experience, outc
 
 ## Architecture
 
-### Data flow
+### Data Flow
 
 ```
-┌─────────────────┐     Server Components     ┌──────────────────┐
-│  Next.js Pages  │ ───────────────────────►  │  NocoDB REST API │
-│  (Workers)      │   Hey API SDK + xc-token  │  (read-only)     │
-│                 │ ◄─────────────────────────┤                  │
-│  /api/contact   │                           └──────────────────┘
-│  /api/revalidate│
-└────────┬────────┘                           ┌──────────────────┐
-         │  On CMS error or 403 quota         │  Fallback yaml   │
-         └────────────────────────────────────► cv.yaml          │
-                                              │  services.yaml   │
-                                              └──────────────────┘
+┌─────────────────┐    Build Time (Static)     ┌──────────────────┐
+│  Next.js Pages  │ ───────────────────────►   │  cv.yaml         │
+│  (Workers)      │   Pre-compiled at build     │  services.yaml   │
+│                 │ ◄─────────────────────────  │  blog/*.mdx      │
+└────────┬────────┘                             └──────────────────┘
+         │
+         │  Zero runtime API calls
+         │  Everything static
+         ▼
+    Cloudflare Workers
+    (Instant global delivery)
 ```
 
-**Read path:** Pages fetch from NocoDB via the Hey API SDK (`src/server/nocodb.ts`), cached with `unstable_cache` (900s revalidate + tags). When NocoDB is unavailable or over quota (403 `ERR_PLAN_LIMIT_EXCEEDED`), the system **falls back to committed yaml files** (`cv.yaml`, `content/services.yaml`) so pages never render blank.
+**Content sources:**
+- **CV/Experience**: `cv.yaml` → pre-compiled to `src/lib/static-data.ts` at build time
+- **Services**: `content/services.yaml` → pre-compiled at build time
+- **Blog**: `content/blog/{en,fa}/*.mdx` → parsed with frontmatter, statically generated
 
-**Write path (public):** Contact form → Turnstile verification → Route Handler (`/api/contact`) → NocoDB insert. Production (`qrbni.dev`) also sends Telegram notifications.
+**Write path (public):** Contact form → Turnstile verification → Route Handler (`/api/contact`) → Console log (production: Telegram notification)
 
-**Revalidate (production only):** NocoDB webhooks → `POST /api/revalidate` (Bearer `REVALIDATE_SECRET`) → `revalidateTag` / `revalidatePath`. Preview has no webhooks; CMS staleness is acceptable there.
+### Build Process
 
-### Cache strategy
-
-- **Build:** Static generation (`generateStaticParams`) for known routes
-- **Runtime:** `unstable_cache` with 15-minute revalidate (backup) + on-demand via webhooks (production)
-- **Incremental cache (optional):** Cloudflare KV (`CACHE` binding) improves performance but is not required
-- **Fallback:** Committed yaml files ensure resilience when NocoDB is down or over quota
-- **Without KV:** Pages still work with 15-minute revalidation and yaml fallback; KV is a performance optimization
+1. `generate-static-data.mjs` reads yaml files, outputs `src/lib/static-data.ts`
+2. Next.js compiles pages with pre-loaded data
+3. OpenNext bundles for Cloudflare Workers
+4. All content is static — zero runtime API calls
 
 ## Local Development
 
@@ -58,7 +57,6 @@ Public site for Ali Ghorbani showcasing 12+ years of full-stack experience, outc
 
 - **Node.js 22** (use `nvm`: `nvm use`)
 - **npm**
-- NocoDB account + base (or use fallback yaml only for read-only dev)
 
 ### Setup
 
@@ -73,24 +71,16 @@ Public site for Ali Ghorbani showcasing 12+ years of full-stack experience, outc
 
 2. **Environment variables** (`.env.local`):
 
-   Required for full CMS integration:
-
-   ```
-   NOCODB_BASE_URL=https://app.nocodb.com
-   NOCODB_API_TOKEN=<your-nocodb-token>
-   ```
-
    Optional (contact form, production only):
 
    ```
    TURNSTILE_SITE_KEY=<site-key>
    TURNSTILE_SECRET=<secret-key>
-   REVALIDATE_SECRET=<self-generated-hex>
    TELEGRAM_BOT_TOKEN=<token>
    TELEGRAM_CHAT_ID=<chat-id>
    ```
 
-   **Never commit secrets.** The site works in read-only mode with just the yaml files if NocoDB env vars are missing.
+   **Never commit secrets.** The site works without these (Turnstile + Telegram are production-only).
 
 3. **Run dev server:**
 
@@ -102,31 +92,30 @@ Public site for Ali Ghorbani showcasing 12+ years of full-stack experience, outc
 
 ### Content Management
 
-**Primary:** Edit content in NocoDB (tables under base `CV`).
+**CV/Experience**: Edit `cv.yaml` and commit. Build will pre-compile it.
 
-**Fallback / sync:** Authoritative copy lives in `cv.yaml` and `content/services.yaml`. Sync local changes to NocoDB:
+**Services**: Edit `content/services.yaml` and commit.
 
-```bash
-npm run nocodb:sync-content
+**Blog**: Add/edit MDX files in `content/blog/{en,fa}/`:
+
+```markdown
+---
+title: "Post Title"
+slug: "post-slug"
+date: "2026-12-04"
+description: "SEO description"
+tags: ["tech", "tutorial"]
+draft: false
+---
+
+# Your Content
+
+MDX supports **markdown** and JSX components.
 ```
 
-This reads yaml files and updates NocoDB rows via the MCP or REST API (requires `NOCODB_API_TOKEN`).
+**Preview changes:** Commit to `main` → deploys to `preview.qrbni.dev`
 
-**SDK regeneration** (after NocoDB schema changes):
-
-```bash
-npm run nocodb:sdk
-```
-
-This fetches the base OpenAPI spec and regenerates `src/generated/nocodb/`. Commit the generated SDK.
-
-**Bootstrap schema** (first-time NocoDB setup):
-
-```bash
-npm run nocodb:schema
-```
-
-Creates tables from scratch. **Destructive** — only run on a fresh base.
+**Publish to production:** Tag with `v*` → deploys to `qrbni.dev`
 
 ## Deploy
 
@@ -152,14 +141,10 @@ Production deploys **only** from git tags matching `v*` (e.g. `v0.1.11`):
    git push origin v0.1.11
    ```
 
-2. GitHub Actions builds and deploys to `qrbni.dev` (Worker `qrbni`, `--env production`).
+2. GitHub Actions workflow triggers on tags
+3. Deploys to `qrbni.dev` (Worker `qrbni`, `--env production`)
 
-```bash
-# Or deploy manually:
-npm run deploy:production
-```
-
-Production has full SEO, Telegram notifications, and revalidate webhooks configured.
+**Rollback:** Delete the tag, push an older tag.
 
 ### Required GitHub Secrets
 
@@ -169,31 +154,14 @@ Configure these in **GitHub Settings → Secrets and variables → Actions**:
 
 - `CLOUDFLARE_API_TOKEN` (Workers deploy + account permissions)
 - `CLOUDFLARE_ACCOUNT_ID`
-- `NOCODB_API_TOKEN`
 - `TURNSTILE_SITE_KEY`
 - `TURNSTILE_SECRET`
-- `REVALIDATE_SECRET` (self-generated: `openssl rand -hex 32`)
 - `TELEGRAM_BOT_TOKEN` (production Worker only)
 - `TELEGRAM_CHAT_ID` (production Worker only)
-
-**Variables:**
-
-- `NOCODB_BASE_URL` (defaults to `https://app.nocodb.com` if omitted)
 
 ### Required Cloudflare Resources
 
 Create these in your Cloudflare account:
-
-**KV Namespaces (optional performance optimization)**:
-
-The site works without KV. To enable the incremental cache:
-
-```bash
-wrangler kv namespace create CACHE --preview
-wrangler kv namespace create CACHE --env production
-```
-
-Then uncomment the `kv_namespaces` blocks in `wrangler.jsonc` and replace placeholder IDs with actual namespace IDs.
 
 **Workers + Custom Domains:**
 
@@ -214,104 +182,75 @@ One widget already exists. Do NOT create another. Site key is in secrets; secret
 
 Already configured; no additional Cloudflare setup needed.
 
+## Blog Publishing
+
+**To publish a blog post:**
+
+1. Create `content/blog/{locale}/my-post.mdx`:
+
+   ```markdown
+   ---
+   title: "My Post Title"
+   slug: "my-post"
+   date: "2026-12-04"
+   description: "Post description"
+   tags: ["tech"]
+   draft: false
+   ---
+
+   # Content
+
+   Your **MDX** content here.
+   ```
+
+2. Commit to `main` → `preview.qrbni.dev`
+3. Tag `v*` → `qrbni.dev`
+
+**Draft posts**: Set `draft: true` — visible in preview, excluded from production.
+
+**RSS feed**: Available at `/[locale]/blog/rss.xml`
+
 ## Scripts
 
 - `npm run dev` — Next.js dev server (port 3000)
-- `npm run build` — Next.js production build
+- `npm run build` — Production build (generates static-data.ts, builds Next.js, bundles OpenNext)
+- `npm run generate-static-data` — Pre-compile yaml → TypeScript (runs automatically during build)
+- `npm run preview` — Local Cloudflare Workers preview (requires build first)
+- `npm run deploy` — Deploy preview to Cloudflare
+- `npm run deploy:production` — Deploy production (or use git tags)
 - `npm run lint` — ESLint
-- `npm run preview` — OpenNext build + local Cloudflare preview
-- `npm run deploy:preview` — Deploy to preview Worker
-- `npm run deploy:production` — Deploy to production Worker
-- `npm run codegen` — Regenerate Hey API client from OpenAPI spec
-- `npm run nocodb:schema` — Bootstrap NocoDB schema (destructive)
-- `npm run nocodb:seed` — Seed NocoDB from yaml (requires tables to exist)
-- `npm run nocodb:sync-content` — Sync yaml → NocoDB (updates existing rows)
-- `npm run nocodb:openapi` — Fetch NocoDB base OpenAPI spec
-- `npm run nocodb:sdk` — Fetch OpenAPI + regenerate SDK
-- `npm run nocodb:webhooks` — Configure production revalidate webhooks
-- `npm run seo:smoke` — Smoke-test SEO metadata locally
+- `npm run cf-typegen` — Generate Cloudflare Worker types
+- `npm run seo:smoke` — Smoke test SEO/meta tags
 
 ## Project Structure
 
 ```
 qrbni/
 ├── src/
-│   ├── app/[locale]/          # Next.js App Router pages (EN/FA)
-│   ├── domains/               # DDD-style domain modules
-│   │   ├── cv/                # Profile, experience, education
-│   │   ├── services/          # Service catalog
-│   │   ├── blog/              # Posts, tags, categories
-│   │   ├── contact/           # Contact form
-│   │   └── settings/          # Site-wide flags
-│   ├── server/                # Server-only utilities (CMS, NocoDB SDK, SEO, fallback)
-│   ├── ui/                    # Atomic Design components
-│   │   ├── atoms/             # Redline Pin-up primitives
-│   │   ├── molecules/         # Composed UI elements
-│   │   ├── organisms/         # Header, footer, complex blocks
-│   │   └── templates/         # Full-page layouts
-│   ├── i18n/                  # Locale config + routing
-│   └── generated/             # Hey API client (committed, don't edit)
-├── public/                    # Static assets (images, CV PDF, favicon)
-├── content/                   # Fallback yaml (services.yaml)
-├── cv.yaml                    # Fallback CV data (synced with NocoDB)
-├── scripts/                   # NocoDB bootstrap, seed, sync, webhooks
-├── wrangler.jsonc             # Cloudflare Workers + KV bindings
-├── open-next.config.ts        # OpenNext Cloudflare config (KV cache)
-├── .github/workflows/         # CI/CD (deploy.yml)
-└── README.md                  # This file
+│   ├── app/              # Next.js App Router pages
+│   ├── ui/               # UI components (Atomic Design)
+│   ├── lib/              # Utilities (yaml-data, mdx, static-data)
+│   ├── domains/          # Domain logic (contact)
+│   ├── server/           # Server-only code
+│   └── i18n/             # Localization
+├── content/
+│   ├── blog/
+│   │   ├── en/           # English MDX posts
+│   │   └── fa/           # Persian MDX posts
+│   └── services.yaml     # Services catalog
+├── cv.yaml               # CV/experience data
+├── public/               # Static assets
+├── scripts/              # Build/utility scripts
+├── wrangler.jsonc        # Cloudflare Workers config
+└── .github/workflows/    # CI/CD (deploy.yml)
 ```
-
-## Domains (DDD)
-
-Code is organized by **bounded context**:
-
-- **cv** — Profile, experience, highlights, projects, education, skills
-- **services** — Service categories, offerings, CTAs
-- **blog** — Posts (Markdown body), tags, categories, related posts
-- **contact** — Public contact form, Turnstile, NocoDB persistence
-- **settings** — Feature flags (blog, services, maintenance, indexing, FA locale)
-
-Cross-domain imports go through public APIs (`domains/<x>/index.ts`).
-
-## SEO & Accessibility
-
-- **Metadata API** per locale (title, description, OG, Twitter)
-- **hreflang** alternates (EN ↔ FA where equivalent pages exist)
-- **Canonical URLs** per locale
-- **Sitemap + robots.txt** (honors `indexing_enabled` flag + preview overrides)
-- **JSON-LD:** Person, WebSite, ProfilePage, ProfessionalService, BlogPosting, BreadcrumbList
-- **WCAG 2.2 AA:** Semantic HTML, skip-to-content, keyboard navigation, contrast, RTL support
-
-Preview (`preview.qrbni.dev`) is **fully SEO-off** (noindex, nofollow).
-
-## Design System
-
-**Redline Pin-up** — Impeccable-designed craft aesthetic with pinned sheets, drafting-table artifacts, and registration marks. See `PRODUCT.md` and `DESIGN.md` for full guidelines. Engineering agents implement; Impeccable owns visual direction.
-
-## Agents
-
-This repo is **agent-friendly**:
-
-- Read `docs/ARCHITECTURE.md` before meaningful work
-- Cursor rules: `.cursor/rules/`
-- Conventional Commits: `feat|fix|chore(scope): message`
-- Auto-commit after coherent units
-- Parallel work on `feat/*` branches → PR to `main`
-- NocoDB schema changes → `npm run nocodb:sdk` → commit SDK
 
 ## Contributing
 
-This is a personal site. External contributions are not expected, but bug reports and suggestions are welcome via [GitHub Issues](https://github.com/alidplus/qrbni/issues).
+This is Ali Ghorbani's personal site. External contributions are not expected.
+
+For questions: [hello@qrbni.dev](mailto:hello@qrbni.dev)
 
 ## License
 
-Proprietary. All rights reserved. Code and content © 2026 Ali Ghorbani.
-
-## Contact
-
-- **Email:** ali.ghorbani.tr@gmail.com
-- **Phone:** +98 914 325 2762
-- **Meeting:** [calendly.com/alighorbani/30min](https://calendly.com/alighorbani/30min)
-- **GitHub:** [github.com/alidplus](https://github.com/alidplus)
-- **LinkedIn:** [linkedin.com/in/ali-ghorbani-web](https://linkedin.com/in/ali-ghorbani-web)
-- **Site:** [qrbni.dev](https://qrbni.dev)
+Proprietary. All rights reserved.

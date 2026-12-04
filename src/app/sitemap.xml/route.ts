@@ -1,5 +1,5 @@
 import { locales } from "@/i18n/config";
-import { listPublishedPosts } from "@/domains/blog";
+import { getAllBlogPosts } from "@/lib/mdx";
 
 const BASE = "https://qrbni.dev";
 
@@ -68,15 +68,11 @@ export async function GET() {
 
   const byLocale: Record<
     string,
-    Awaited<ReturnType<typeof listPublishedPosts>>
+    ReturnType<typeof getAllBlogPosts>
   > = { en: [], fa: [] };
 
   for (const locale of locales) {
-    try {
-      byLocale[locale] = await listPublishedPosts(locale);
-    } catch {
-      byLocale[locale] = [];
-    }
+    byLocale[locale] = getAllBlogPosts(locale);
   }
 
   const enSlugs = new Set(byLocale.en.map((p) => p.slug));
@@ -106,7 +102,7 @@ export async function GET() {
       entries.push(
         urlEntry({
           loc: `${BASE}/${locale}${path}`,
-          lastmod: toLastmod(post.publishedAt),
+          lastmod: toLastmod(post.date),
           linksHtml: links,
         }),
       );

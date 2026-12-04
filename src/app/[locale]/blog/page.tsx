@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
-import { listPublishedPosts } from "@/domains/blog";
-import { loadCms } from "@/server/cms";
+import { getAllBlogPosts } from "@/lib/mdx";
 import {
   breadcrumbJsonLd,
   localeAlternates,
@@ -11,8 +10,6 @@ import {
 } from "@/server/seo";
 import { JsonLdScript } from "@/ui/molecules/JsonLd";
 import { BlogIndexPin } from "@/ui/templates/BlogIndexPin";
-
-export const revalidate = 900; // 15 minutes
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -41,11 +38,7 @@ export default async function BlogIndexPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const posts = await loadCms(
-    `blog-list:${locale}`,
-    () => listPublishedPosts(locale),
-    [],
-  );
+  const posts = getAllBlogPosts(locale);
 
   return (
     <>

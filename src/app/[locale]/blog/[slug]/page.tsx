@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
-import { getPublishedPost } from "@/domains/blog/post";
+import { getBlogPost, getAllBlogSlugs } from "@/lib/mdx";
 import {
   blogPostingJsonLd,
   breadcrumbJsonLd,
@@ -11,7 +11,15 @@ import {
 import { JsonLdScript } from "@/ui/molecules/JsonLd";
 import { BlogPostPin } from "@/ui/templates/BlogPostPin";
 
-export const dynamic = "force-dynamic";
+export async function generateStaticParams() {
+  const enSlugs = getAllBlogSlugs("en");
+  const faSlugs = getAllBlogSlugs("fa");
+  
+  return [
+    ...enSlugs.map((slug) => ({ locale: "en", slug })),
+    ...faSlugs.map((slug) => ({ locale: "fa", slug })),
+  ];
+}
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -19,69 +27,56 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw, slug } = await params;
   if (!isLocale(raw)) return {};
   const locale: Locale = raw;
-  try {
-    const post = await getPublishedPost(locale, slug);
-    if (!post) return { title: locale === "fa" ? "پست" : "Post" };
+  
+  const post = getBlogPost(slug, locale);
+  if (!post) return { title: locale === "fa" ? "پست" : "Post" };
 
-    const title = post.seoTitle || post.title;
-    const description = post.seoDescription || post.excerpt || undefined;
-    const path = `/${locale}/blog/${post.slug}`;
+  const title = post.title;
+  const description = post.description;
+  const path = `/${locale}/blog/${post.slug}`;
 
-    const otherLocale: Locale = locale === "fa" ? "en" : "fa";
-    let twinSlug: string | null = null;
-    try {
-      const twin = await getPublishedPost(otherLocale, slug);
-      if (twin) twinSlug = twin.slug;
-    } catch {
-      twinSlug = null;
-    }
+  const otherLocale: Locale = locale === "fa" ? "en" : "fa";
+  const twin = getBlogPost(slug, otherLocale);
+  const twinSlug = twin ? twin.slug : null;
 
-    const languages: Record<string, string> = {
-      [locale]: path,
-      "x-default":
-        locale === "en" ? path : twinSlug ? `/en/blog/${twinSlug}` : path,
-    };
-    if (twinSlug) {
-      languages[otherLocale] = `/${otherLocale}/blog/${twinSlug}`;
-    }
+  const languages: Record<string, string> = {
+    [locale]: path,
+    "x-default":
+      locale === "en" ? path : twinSlug ? `/en/blog/${twinSlug}` : path,
+  };
+  if (twinSlug) {
+    languages[otherLocale] = `/${otherLocale}/blog/${twinSlug}`;
+  }
 
-    return {
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: path,
+      languages,
+    },
+    openGraph: {
+      ...pageOpenGraph({
+        locale,
+        title,
+        description,
+        path,
+      }),
+      type: "article",
+      publishedTime: post.date,
+    },
+    twitter: pageTwitter({
       title,
       description,
-      alternates: {
-        canonical: path,
-        languages,
-      },
-      openGraph: {
-        ...pageOpenGraph({
-          locale,
-          title,
-          description: description ?? "",
-          path,
-        }),
-        type: "article",
-        publishedTime: post.publishedAt ?? undefined,
-      },
-      twitter: pageTwitter({
-        title,
-        description: description ?? "",
-      }),
-    };
-  } catch {
-    return {};
-  }
+    }),
+  };
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
 
-  let post = null;
-  try {
-    post = await getPublishedPost(locale, slug);
-  } catch {
-    notFound();
-  }
+  const post = getBlogPost(slug, locale);
   if (!post) notFound();
 
   return (
@@ -90,10 +85,10 @@ export default async function BlogPostPage({ params }: Props) {
         data={[
           blogPostingJsonLd({
             locale,
-            title: post.seoTitle || post.title,
-            description: post.seoDescription || post.excerpt,
+            title: post.title,
+            description: post.description,
             slug: post.slug,
-            publishedAt: post.publishedAt,
+            publishedAt: post.date,
           }),
           breadcrumbJsonLd([
             {

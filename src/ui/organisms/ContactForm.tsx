@@ -46,7 +46,7 @@ const copy: Record<Locale, Copy> = {
 
 type Props = {
   locale: Locale;
-  siteKey: string;
+  siteKey?: string;
 };
 
 const fieldClass =
@@ -194,11 +194,13 @@ export function ContactForm({ locale, siteKey }: Props) {
         />
       </div>
 
-      <TurnstileField
-        siteKey={siteKey}
-        onToken={setToken}
-        resetSignal={resetSignal}
-      />
+      {siteKey && (
+        <TurnstileField
+          siteKey={siteKey}
+          onToken={setToken}
+          resetSignal={resetSignal}
+        />
+      )}
 
       {error ? (
         <p className="text-sm font-medium text-redline" role="alert">

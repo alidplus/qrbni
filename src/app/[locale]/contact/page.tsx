@@ -59,7 +59,11 @@ export default async function ContactPage({ params, searchParams }: Props) {
           },
         ])}
       />
-      <ContactPin locale={locale} siteKey={siteKey} privacyOpen={privacyOpen} />
+      <ContactPin 
+        locale={locale} 
+        siteKey={siteKey ?? undefined} 
+        privacyOpen={privacyOpen} 
+      />
     </>
   );
 }

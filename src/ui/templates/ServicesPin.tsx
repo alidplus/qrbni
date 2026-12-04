@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
-import type { ServiceCategoryGroup } from "@/domains/services";
+import type { ServiceCategoryGroup } from "@/lib/yaml-data";
 import {
   Crosshair,
   FigLabel,

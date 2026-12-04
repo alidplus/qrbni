@@ -1,44 +1,21 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
-import type { BlogPostDetail } from "@/domains/blog/post";
+import type { BlogPost } from "@/lib/mdx";
 import { PinSheet, PinWall } from "@/ui/atoms";
 import { SiteHeader } from "@/ui/organisms/SiteHeader";
+import { MDXRenderer } from "@/ui/molecules/MDXRenderer";
 
 type Props = {
   locale: Locale;
-  post: BlogPostDetail;
+  post: BlogPost;
 };
 
-/** Minimal Markdown → paragraphs/headings for v1 (no full MD engine yet). */
-function renderSimpleMarkdown(source: string) {
-  const blocks = source.trim().split(/\n{2,}/);
-  return blocks.map((block, i) => {
-    const trimmed = block.trim();
-    if (trimmed.startsWith("# ")) {
-      return (
-        <h2
-          key={i}
-          className="mt-8 font-display text-2xl font-semibold tracking-[-0.02em] text-ink first:mt-0"
-        >
-          {trimmed.slice(2)}
-        </h2>
-      );
-    }
-    if (trimmed.startsWith("## ")) {
-      return (
-        <h3
-          key={i}
-          className="mt-6 font-display text-xl font-semibold tracking-[-0.02em] text-ink"
-        >
-          {trimmed.slice(3)}
-        </h3>
-      );
-    }
-    return (
-      <p key={i} className="mt-4 text-base leading-relaxed text-ink first:mt-0">
-        {trimmed}
-      </p>
-    );
+function formatDate(dateStr: string, locale: Locale): string {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString(locale === "fa" ? "fa-IR" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 }
 
@@ -46,11 +23,13 @@ export function BlogPostPin({ locale, post }: Props) {
   return (
     <PinWall>
       <SiteHeader locale={locale} />
-
-      <main id="main-content" className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 lg:py-16">
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 lg:py-16"
+      >
         <Link
           href={`/${locale}/blog`}
-          className="font-display text-xs font-semibold tracking-[0.14em] text-slate uppercase hover:text-redline"
+          className="inline-block text-sm font-semibold uppercase tracking-[0.14em] text-redline hover:underline"
         >
           {locale === "fa" ? "← بلاگ" : "← Blog"}
         </Link>
@@ -63,13 +42,30 @@ export function BlogPostPin({ locale, post }: Props) {
           <h1 className="font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">
             {post.title}
           </h1>
-          {post.excerpt ? (
+          {post.description ? (
             <p className="mt-4 text-base leading-relaxed text-slate">
-              {post.excerpt}
+              {post.description}
             </p>
           ) : null}
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate">
+            <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+            <span>·</span>
+            <span>{post.readingTime}</span>
+            {post.tags.length > 0 && (
+              <>
+                <span>·</span>
+                <div className="flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <span key={tag} className="text-xs uppercase tracking-wider">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
           <div className="mt-8 border-t border-ink/15 pt-8">
-            {renderSimpleMarkdown(post.bodyMarkdown)}
+            <MDXRenderer content={post.content} />
           </div>
         </PinSheet>
       </main>

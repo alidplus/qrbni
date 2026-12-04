@@ -10,6 +10,8 @@ import { fileURLToPath } from "url";
 import { load as yamlLoad } from "js-yaml";
 import matter from "gray-matter";
 import readingTime from "reading-time";
+import { serialize } from "next-mdx-remote/serialize";
+import remarkGfm from "remark-gfm";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,8 +26,8 @@ const servicesPath = path.join(rootDir, "content", "services.yaml");
 const cvData = yamlLoad(fs.readFileSync(cvPath, "utf8"));
 const servicesData = yamlLoad(fs.readFileSync(servicesPath, "utf8"));
 
-// Read and parse MDX blog posts
-function parseBlogPosts(locale) {
+// Read and parse MDX blog posts - pre-compile MDX for Worker runtime
+async function parseBlogPosts(locale) {
   const blogDir = path.join(rootDir, "content", "blog", locale);
   if (!fs.existsSync(blogDir)) {
     return [];
@@ -33,10 +35,17 @@ function parseBlogPosts(locale) {
   
   const files = fs.readdirSync(blogDir).filter(f => f.endsWith(".mdx"));
   
-  return files.map(file => {
+  const posts = await Promise.all(files.map(async (file) => {
     const filePath = path.join(blogDir, file);
     const fileContent = fs.readFileSync(filePath, "utf8");
     const { data, content } = matter(fileContent);
+    
+    // Pre-compile MDX to serialized form for Cloudflare Workers
+    const mdxSource = await serialize(content, {
+      mdxOptions: {
+        remarkPlugins: [remarkGfm],
+      },
+    });
     
     return {
       slug: data.slug || file.replace(/\.mdx$/, ""),
@@ -47,13 +56,15 @@ function parseBlogPosts(locale) {
       draft: data.draft === true,
       readingTime: readingTime(content).text,
       locale,
-      content,
+      mdxSource, // pre-compiled MDX (serialized, not raw content)
     };
-  });
+  }));
+  
+  return posts;
 }
 
-const blogPostsEn = parseBlogPosts("en");
-const blogPostsFa = parseBlogPosts("fa");
+const blogPostsEn = await parseBlogPosts("en");
+const blogPostsFa = await parseBlogPosts("fa");
 const blogPosts = { en: blogPostsEn, fa: blogPostsFa };
 
 // Generate TypeScript module

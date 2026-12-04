@@ -1,10 +1,9 @@
 "use client";
 
-import { MDXRemote } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
+import { MDXRemote } from "next-mdx-remote";
 
 type Props = {
-  content: string;
+  mdxSource: any; // pre-compiled from serialize()
 };
 
 const mdxComponents = {
@@ -49,15 +48,10 @@ const mdxComponents = {
   ),
 };
 
-export function MDXRenderer({ content }: Props) {
+export function MDXRenderer({ mdxSource }: Props) {
   return (
     <MDXRemote
-      source={content}
-      options={{
-        mdxOptions: {
-          remarkPlugins: [remarkGfm],
-        },
-      }}
+      {...mdxSource}
       components={mdxComponents}
     />
   );

@@ -65,7 +65,7 @@ export function BlogPostPin({ locale, post }: Props) {
             )}
           </div>
           <div className="mt-8 border-t border-ink/15 pt-8">
-            <MDXRenderer content={post.content} />
+            <MDXRenderer mdxSource={post.mdxSource} />
           </div>
         </PinSheet>
       </main>

@@ -17,7 +17,7 @@ export type BlogPostMeta = {
 };
 
 export type BlogPost = BlogPostMeta & {
-  content: string;
+  mdxSource: any; // pre-compiled MDX from next-mdx-remote/serialize
 };
 
 type StaticBlogPost = {
@@ -29,7 +29,7 @@ type StaticBlogPost = {
   draft: boolean;
   readingTime: string;
   locale: string;
-  content: string;
+  mdxSource: any; // pre-compiled MDX from serialize()
 };
 
 /**
@@ -54,7 +54,7 @@ export function getAllBlogPosts(
     .filter((post) => includeDrafts || !post.draft)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   
-  return posts.map(({ content, ...meta }) => meta as BlogPostMeta);
+  return posts.map(({ mdxSource, ...meta }) => meta as BlogPostMeta);
 }
 
 /**

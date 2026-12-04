@@ -1,5 +1,5 @@
 /**
- * Pre-compiled static data from cv.yaml and services.yaml
+ * Pre-compiled static data from cv.yaml, services.yaml, and blog posts
  * Generated at build time for Worker environments (no fs access).
  * DO NOT EDIT - run `npm run generate-static-data` to regenerate.
  */
@@ -902,6 +902,59 @@ export const servicesData = {
           }
         }
       ]
+    }
+  ]
+} as const;
+
+export const blogPosts = {
+  "en": [
+    {
+      "slug": "example-draft",
+      "title": "Example Blog Post (Draft)",
+      "date": "2026-12-01T00:00:00.000Z",
+      "description": "This is a draft example post demonstrating MDX blog structure. It won't appear in production.",
+      "tags": [
+        "example",
+        "draft"
+      ],
+      "draft": true,
+      "readingTime": "1 min read",
+      "locale": "en",
+      "content": "\n# Example Blog Post\n\nThis is a **draft example post** to demonstrate the MDX blog structure.\n\n## Features\n\n- Written in MDX (Markdown + JSX)\n- Frontmatter metadata\n- Static generation at build time\n- Bilingual support (EN/FA)\n\n## Code Example\n\n```typescript\nexport function hello(name: string) {\n  return `Hello, ${name}!`;\n}\n```\n\n## Draft Mode\n\nPosts marked with `draft: true` are excluded from production builds but visible in preview for content review.\n\n---\n\n**Note:** This is an example. Replace with real content before publishing.\n"
+    },
+    {
+      "slug": "jake-ai-news-anchor",
+      "title": "Jake: a local AI news anchor I run in OBS",
+      "date": "2026-12-04T00:00:00.000Z",
+      "description": "How I built Jake — a three.js news host with local Piper TTS — and got him talking in OBS with scene cuts, after the GPU path and Browser Source audio both failed on this machine.",
+      "tags": [
+        "jake",
+        "three.js",
+        "piper",
+        "tts",
+        "obs",
+        "case-study"
+      ],
+      "draft": false,
+      "readingTime": "6 min read",
+      "locale": "en",
+      "content": "\nJake is a 3D news anchor I run on my laptop. He sits in OBS, reads a rundown, and cuts between studio scenes while he talks. The voice is [Piper](https://github.com/rhasspy/piper), synthesized locally. The picture is a three.js page in an OBS Browser Source. This is a case study of that pipeline, and of the dead ends I hit on the way.\n\n\n## The problem\n\nI wanted a host for a news-style OBS show: a studio background, a lower third, a page or graphic behind him, and scene cuts that follow the script. The voice had to stay on the machine. I did not want a cloud avatar API in the middle of the path.\n\nOn this laptop that is a tighter constraint than it sounds. The GPU is a Pascal GTX 1050. Current CUDA / cuDNN / onnxruntime-gpu builds do not support it, so a \"just run TTS on the GPU\" plan was not a given.\n\n## The setup\n\nA local Node server listens on `127.0.0.1:8787`, bound to localhost so the page and the unauthenticated API are not on the LAN.\n\nA request hits `POST /say` or `POST /scenario`. The server splits the text into sentences and sends all of them to a pool of persistent Piper workers (default two). Piper 1.8 runs with `include_alignments=True`, so each sentence comes back as raw PCM plus per-phoneme timings. `visemes.mjs` maps those espeak IPA phonemes to Character Creator mouth morphs.\n\nFrom there the server fans out:\n\n- A WebSocket drives the OBS Browser Source named \"Jake Browser\" — `jake.js` and three.js, opened as `?view=1&transparent` at 854×480 and 24 fps, so the studio background shows through.\n- The voice does not go through that Browser Source. It is mixed in memory, encoded as AAC 96k, and sent as MPEG-TS to `udp://127.0.0.1:9999`, where an OBS Media Source named \"Jake Voice\" picks it up.\n- `obs-websocket` sets the lower third and the background URL, and switches the program scene when a line asks for it.\n\nThe talking scenes reuse those inputs: **News Studio** (Jake in front of the desk), **News Two Column** (Jake left, a TV frame right), and **News Fullscreen** (page full-frame, Jake in the corner). The default lower third is \"Jake — AI host\".\n\nA rundown is JSON. Each line can carry emotion, a short action (nod, tilt, look), a pause, and an OBS scene to cut to when that line starts. One ready-to-play fixture is `scenarios/full-news.json`. OBS can record or send the result to Owncast.\n\n## What I tried\n\n**TTS on the GTX 1050.** A `TTS_DEVICE=cuda` path would use a CUDA 12 onnxruntime-gpu build; CUDA 13 builds do not support this Pascal card. That GPU venv was never the running setup, and I later removed it. `cuda` already fell back to CPU if the venv was missing. The CPU venv (onnxruntime 1.31.1) is what actually speaks.\n\n**Letting OBS carry the audio from the Browser Source.** OBS 33 renders the three.js page fine, but on this machine the Browser Source passes no audio. I gave the voice its own feed.\n\n**Capturing the whole page as video.** An older path still exists: hidden headless Chrome, CDP frames, H.264, then UDP (`CAPTURE_MODE=video`). It is how I used to get Jake into OBS, and it still works, but it is heavier than I need. The default is now audio-only: OBS composites the live Browser Source, and the server only supplies the voice.\n\n**Relying on the model's built-in \"Open\" morph.** Character Creator's `Open` viseme is subtle on this figure, and the `CC_Base_JawRoot` bone barely moves the skin. Driving only `Open` did not read as speech.\n\n## What worked\n\nSynthesis is decoupled from playback. As soon as a request arrives, every sentence goes to the Piper pool, even if Jake is still mid-line. Playback stays in request order and starts when the first sentence is ready. In the current CPU setup that first sentence is typically ready in about 0.4–0.5 seconds; later sentences are usually already waiting. Audio never touches the disk: workers return PCM over stdout, the capture bridge mixes the buffer, and repeated sentences come from a small LRU cache.\n\nThe picture and the voice leave the server on the same clock. In OBS recordings (a page marker against voice onset) the voice is 0 to 40 ms after the mouth starts, mean about +20 ms — within one frame at 24 fps — so no A/V offset is applied.\n\nFor the mouth, Piper's phoneme alignments map to the CC visemes I actually have, weighted by loudness, and the page adds `Mouth_Open` for open vowels on top of CC `Open`. Blinks, emotion morphs, lowered arms, breathing, and eye saccades sit on the same character.\n\nA rundown with per-line `scene` values is enough to cut across the news scenes as he talks. In Studio Mode, `/scenario` sets the program scene directly and leaves Preview alone.\n\nThe request shape is small. This is the TypeScript type the `/scenario` API accepts — not a guessed implementation:\n\n```ts\ninterface ScenarioLine {\n  text: string;\n  emotion?: Emotion;\n  actions?: Action[];\n  pauseAfterMs?: number;\n  scene?: string; // OBS program scene, switched when this line starts\n}\n\ninterface ScenarioBody {\n  lines: ScenarioLine[];\n  title?: string;\n  source?: string; // article URL, used as the background if nothing else is set\n  obs?: { scene?: string; lowerThird?: string; background?: Background };\n}\n```\n\nI queue a finished rundown with `node app/play.mjs scenarios/full-news.json`.\n\n## A related experiment: Unity\n\nIn parallel I started a Unity live-show prototype (`unity-caster`, Unity 6000.3.28f1). It is not Jake in a different engine. Three placeholder characters — Rosa, Milo, and Kai — sit around a table, take turns, and cut between a wide shot and close-ups. A small HTTP endpoint on `127.0.0.1:8790` can send a line in Play mode, and the placeholders are built to be swapped for VRoid models later without changing the control code. Lip-sync there is still an open step. On this hybrid laptop, Unity rendered on the AMD integrated GPU, not the GTX 1050.\n\n## Takeaways\n\n- Measure the hardware you have. A Pascal GTX 1050 is still a fine capture encoder — NVENC is what OBS uses here — but it is not a safe bet for current CUDA TTS builds. The CPU path, with sentence-level prefetch, was good enough to start talking in about half a second.\n- If OBS Browser Source is silent on your machine, do not keep debugging the page. Give the voice its own low-delay path and clock it with the animation on the server.\n- Lip-sync is model-specific. Phoneme timings from Piper were the right input; the Character Creator morphs still needed extra work before the mouth looked like speech.\n- A rundown with per-line scene cuts is a better control plane than a pile of OBS hotkeys. The JSON is the show.\n"
+    }
+  ],
+  "fa": [
+    {
+      "slug": "example-draft",
+      "title": "نمونه پست وبلاگ (پیش‌نویس)",
+      "date": "2026-12-01T00:00:00.000Z",
+      "description": "این یک پست نمونه پیش‌نویس است که ساختار وبلاگ MDX را نشان می‌دهد. در محیط تولید نمایش داده نمی‌شود.",
+      "tags": [
+        "نمونه",
+        "پیش‌نویس"
+      ],
+      "draft": true,
+      "readingTime": "1 min read",
+      "locale": "fa",
+      "content": "\n# نمونه پست وبلاگ\n\nاین یک **پست نمونه پیش‌نویس** است برای نمایش ساختار وبلاگ MDX.\n\n## ویژگی‌ها\n\n- نوشته‌شده با MDX (Markdown + JSX)\n- متادیتای frontmatter\n- تولید استاتیک در زمان build\n- پشتیبانی دو زبانه (EN/FA)\n\n## نمونه کد\n\n```typescript\nexport function hello(name: string) {\n  return `سلام، ${name}!`;\n}\n```\n\n## حالت پیش‌نویس\n\nپست‌های با علامت `draft: true` از build تولید حذف می‌شوند اما در preview برای بررسی محتوا قابل مشاهده هستند.\n\n---\n\n**توجه:** این یک نمونه است. قبل از انتشار با محتوای واقعی جایگزین کنید.\n"
     }
   ]
 } as const;

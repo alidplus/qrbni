@@ -137,6 +137,8 @@ jobs:
 
       - name: Build OpenNext
         run: npx opennextjs-cloudflare build
+        env:
+          SHOW_DRAFTS: ${{ steps.target.outputs.env == 'preview' && '1' || '0' }}
 
       - name: Deploy Worker
         run: |

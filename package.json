@@ -15,24 +15,23 @@
     "deploy:preview": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "deploy:production": "opennextjs-cloudflare build && opennextjs-cloudflare deploy --env production",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "codegen": "openapi-ts",
-    "nocodb:schema": "node scripts/nocodb/bootstrap-schema.mjs",
-    "nocodb:seed": "node scripts/nocodb/seed.mjs",
-    "nocodb:sync-content": "node scripts/nocodb/sync-content.mjs",
-    "nocodb:openapi": "node scripts/nocodb/generate-openapi.mjs",
-    "nocodb:sdk": "npm run nocodb:openapi && npm run codegen",
-    "nocodb:webhooks": "node scripts/nocodb/configure-webhooks.mjs",
     "seo:smoke": "node scripts/seo/crawler-smoke.mjs"
   },
   "dependencies": {
-    "@hey-api/client-fetch": "^0.13.1",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "^16.5.0",
     "@opennextjs/cloudflare": "^1.20.2",
+    "@types/mdx": "^2.0.14",
+    "gray-matter": "^4.0.3",
     "next": "16.2.12",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "reading-time": "^1.5.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
-    "@hey-api/openapi-ts": "^0.99.0",
     "@tailwindcss/postcss": "^4",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^20",

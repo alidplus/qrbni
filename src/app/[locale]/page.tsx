@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
-import { listExperienceTimeline } from "@/domains/cv";
-import { loadCms } from "@/server/cms";
-import { getFallbackExperience } from "@/server/fallback";
+import { getExperienceTimeline } from "@/lib/yaml-data";
 import {
   breadcrumbJsonLd,
   localeAlternates,
@@ -17,8 +15,6 @@ import {
 } from "@/server/seo";
 import { JsonLdScript } from "@/ui/molecules/JsonLd";
 import { HomeSplitPin } from "@/ui/templates/HomeSplitPin";
-
-export const revalidate = 900; // 15 minutes; on-demand via webhooks in production
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -48,12 +44,7 @@ export default async function HomePage({ params }: Props) {
   if (!isLocale(raw)) notFound();
   const locale = raw;
 
-  const experiences = await loadCms(
-    `experience-timeline:${locale}:home`,
-    () => listExperienceTimeline(locale, 8),
-    [],
-    () => getFallbackExperience(locale, 8),
-  );
+  const experiences = getExperienceTimeline(locale, 8);
 
   return (
     <>

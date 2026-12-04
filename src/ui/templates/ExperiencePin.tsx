@@ -16,7 +16,6 @@ type Copy = {
   title: string;
   support: ReactNode;
   present: string;
-  empty: string;
   contact: string;
   roleFig: (n: number) => string;
   related: string;
@@ -32,7 +31,6 @@ const copy: Record<Locale, Copy> = {
       </>
     ),
     present: "present",
-    empty: "Experience will appear here once loaded from NocoDB.",
     contact: "Contact",
     roleFig: (n) => `Fig. ${String(n).padStart(2, "0")} · Role plate`,
     related: "Related",
@@ -46,7 +44,6 @@ const copy: Record<Locale, Copy> = {
       </>
     ),
     present: "اکنون",
-    empty: "سوابق پس از بارگذاری از NocoDB اینجا نمایش داده می‌شوند.",
     contact: "تماس",
     roleFig: (n) => `شکل ${String(n).padStart(2, "0")} · ورق نقش`,
     related: "مرتبط با",
@@ -97,17 +94,7 @@ export function ExperiencePin({ locale, entries }: Props) {
           </div>
         </header>
 
-        {entries.length === 0 ? (
-          <PinSheet
-            className="mt-14 px-7 py-10"
-            rotate={0.35}
-            tapes="strip"
-            registration={false}
-          >
-            <p className="text-base text-slate">{t.empty}</p>
-          </PinSheet>
-        ) : (
-          <ol className="relative mt-14 space-y-6 ps-0 sm:space-y-7 sm:ps-6">
+        <ol className="relative mt-14 space-y-6 ps-0 sm:space-y-7 sm:ps-6">
             {/* Critique timeline rail */}
             <span
               aria-hidden
@@ -222,8 +209,7 @@ export function ExperiencePin({ locale, entries }: Props) {
                 </PinSheet>
               );
             })}
-          </ol>
-        )}
+        </ol>
       </main>
     </PinWall>
   );

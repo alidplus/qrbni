@@ -10,8 +10,9 @@ import { fileURLToPath } from "url";
 import { load as yamlLoad } from "js-yaml";
 import matter from "gray-matter";
 import readingTime from "reading-time";
-import { serialize } from "next-mdx-remote/serialize";
+import { remark } from "remark";
 import remarkGfm from "remark-gfm";
+import remarkHtml from "remark-html";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,12 +41,11 @@ async function parseBlogPosts(locale) {
     const fileContent = fs.readFileSync(filePath, "utf8");
     const { data, content } = matter(fileContent);
     
-    // Pre-compile MDX to serialized form for Cloudflare Workers
-    const mdxSource = await serialize(content, {
-      mdxOptions: {
-        remarkPlugins: [remarkGfm],
-      },
-    });
+    // Compile MDX to HTML for Cloudflare Workers
+    const htmlContent = await remark()
+      .use(remarkGfm)
+      .use(remarkHtml, { sanitize: false })
+      .process(content);
     
     return {
       slug: data.slug || file.replace(/\.mdx$/, ""),
@@ -56,7 +56,7 @@ async function parseBlogPosts(locale) {
       draft: data.draft === true,
       readingTime: readingTime(content).text,
       locale,
-      mdxSource, // pre-compiled MDX (serialized, not raw content)
+      htmlContent: String(htmlContent), // pre-compiled HTML
     };
   }));
   

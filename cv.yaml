@@ -24,8 +24,8 @@ meta:
 basics:
   name: Ali Ghorbani
   headline:
-    en: "Full-Stack | Software Design | Serverless | 10+ Years"
-    fa: "فول‌استک | طراحی نرم‌افزار | Serverless | بیش از ۱۰ سال"
+    en: "Full-Stack | Software Design | Serverless | 12+ Years"
+    fa: "فول‌استک | طراحی نرم‌افزار | Serverless | بیش از ۱۲ سال"
   label:
     en:
       - Full Stack Developer
@@ -38,16 +38,16 @@ basics:
   # Partner-aligned site summary (ProfileLocale); Experience stays CV-literal.
   summary:
     en: >
-      Senior technical partner with 10+ years designing, building, and scaling
+      Senior technical partner with 12+ years designing, building, and scaling
       reliable web products. Hands-on across React, Node.js, TypeScript, GraphQL,
       AWS, and Cloudflare—from MVPs and SaaS platforms to APIs, performance work,
       and long-term delivery ownership. Not ticket hours.
     fa: >
-      شریک فنی ارشد با بیش از ۱۰ سال تجربه در طراحی، ساخت و مقیاس‌پذیری محصولات
+      شریک فنی ارشد با بیش از ۱۲ سال تجربه در طراحی، ساخت و مقیاس‌پذیری محصولات
       وب قابل‌اعتماد. کار عملی با React، Node.js، TypeScript، GraphQL، AWS و
       Cloudflare—از MVP و پلتفرم‌های SaaS تا API، بهینه‌سازی عملکرد و مالکیت
       بلندمدت تحویل. نه فروش ساعت کاری.
-  total_experience_reported: "10 years and 7 months"
+  total_experience_reported: "12 years and 7 months"
   location:
     preferred: "Tehran, Iran"
     linkedin_reported: "Tehran, Tehran Province, Iran"
@@ -213,11 +213,11 @@ experience:
       fa: مهندس فول‌استک
     location: Dubai, United Arab Emirates
     start_date: "2021-05"
-    end_date: "2025-02"
+    end_date: "2025-09"
     current: false
     date_notes: >
-      LinkedIn index: May 2021 – Feb 2025 (Dubai).
-      Twine lists Feb 2024 – Sep 2025 (likely inaccurate end date).
+      LinkedIn index: May 2021 – Sep 2025 (Dubai).
+      CVs show Sep 2025 as end date.
     summary:
       en: >
         Full-stack engineering across a school management platform, an AI-driven
@@ -382,12 +382,12 @@ experience:
         Node.js و استک MEVN.
     highlights:
       - en: >
-          Shipped client sites including melketabriz.com, iranfarm.com, and
-          keshtkala.ir.
+          Built production web applications (melketabriz.com, iranfarm.com, keshtkala.ir),
+          starting with PHP MVC and WordPress; transitioned in 2015 to Node.js and the
+          MEVN stack (MongoDB, Express, Vue.js, Node.js, Nuxt.js, SQL, Git).
         fa: >
-          تحویل سایت‌های مشتری از جمله melketabriz.com، iranfarm.com و keshtkala.ir.
-      - en: Transitioned with the team from PHP/WordPress to Node.js and MEVN (2015).
-        fa: انتقال همراه تیم از PHP/WordPress به Node.js و MEVN (۲۰۱۵).
+          ساخت اپلیکیشن‌های وب پروداکشن (melketabriz.com، iranfarm.com، keshtkala.ir)،
+          شروع با PHP MVC و WordPress؛ انتقال در ۲۰۱۵ به Node.js و استک MEVN.
     tech:
       - PHP
       - PHP MVC
@@ -396,23 +396,45 @@ experience:
       - MongoDB
       - Express
       - Vue.js
+      - Nuxt.js
 
   - company: Kamand
     title:
-      en: Developer
-      fa: توسعه‌دهنده
+      en: Intern
+      fa: کارآموز
     location: Tabriz, East Azerbaijan Province, Iran
     start_date: "2014-03"
     end_date: "2014-09"
     current: false
     summary:
       en: >
-        Earlier Kamand engagement in Tabriz (about six months) before the Web
-        Developer title period—foundational web delivery with the same team.
+        Internship at Kamand (about six months) before the Web Developer role—
+        foundational web development training with the same team.
       fa: >
-        همکاری زودتر با کمند در تبریز (حدود شش ماه) پیش از دوره عنوان Web
-        Developer—تحویل پایه وب همراه همان تیم.
+        کارآموزی در کمند (حدود شش ماه) پیش از نقش Web Developer—آموزش توسعه وب
+        پایه‌ای همراه همان تیم.
     highlights: []
+
+  - company: Getboarded
+    title:
+      en: Innovation Director & Mentor
+      fa: مدیر نوآوری و منتور
+    location: Greater Delhi Area, India
+    start_date: "2018-04"
+    end_date: "2018-09"
+    current: false
+    summary:
+      en: >
+        Seasonal work-travel program between Kamand and Getboarded; mentored 8 computer
+        science graduates and assisted with integrating modern web technologies into
+        ongoing projects.
+      fa: >
+        برنامه کار-سفر فصلی بین کمند و Getboarded؛ منتورینگ ۸ فارغ‌التحصیل علوم
+        کامپیوتر و کمک به یکپارچه‌سازی تکنولوژی‌های وب مدرن در پروژه‌های جاری.
+    highlights: []
+    tech:
+      - Mentoring
+      - Modern Web Technologies
 
 projects:
   - name: Cloudflare kit
@@ -437,17 +459,37 @@ projects:
       - tRPC
       - D1
 
+  - name: grok-bridge
+    start_date: "2025"
+    end_date: null
+    current: true
+    url: https://github.com/alidplus
+    summary:
+      en: >
+        Open source Local MCP / Cursor SDK bridge extension written in JavaScript.
+      fa: >
+        پسوند پل MCP / Cursor SDK محلی متن‌باز نوشته شده با JavaScript.
+    tech:
+      - JavaScript
+      - MCP
+      - Cursor SDK
+      - Open Source
+
   - name: Atlantis School management system
+    start_date: "2023-10"
+    end_date: "2024-09"
+    current: false
+    company: Abrunnet ITC
     role: Co-founder / builder
     summary:
       en: >
-        Co-founded a school management SaaS; led a small team building admin
-        workflows. Resource limits and team changes constrained growth; the work
-        sharpened product judgment and pivot discipline.
+        Co-founded and led product and engineering for a school management SaaS platform
+        from discovery through MVP delivery. Resource limits and team changes constrained
+        growth; the work sharpened product judgment and pivot discipline.
       fa: >
-        هم‌بنیان‌گذار SaaS مدیریت مدرسه؛ رهبری تیم کوچک برای ساخت گردش‌کارهای
-        اداری. محدودیت منابع و تغییر تیم رشد را محدود کرد؛ تجربه قضاوت محصول و
-        انضباط pivot را تقویت کرد.
+        هم‌بنیان‌گذاری و رهبری محصول و مهندسی برای پلتفرم SaaS مدیریت مدرسه از
+        کشف تا تحویل MVP. محدودیت منابع و تغییر تیم رشد را محدود کرد؛ تجربه قضاوت
+        محصول و انضباط pivot را تقویت کرد.
     tech:
       - SaaS
       - Full-stack web
@@ -471,8 +513,8 @@ education:
       en: Master of Engineering (MEng)
       fa: کارشناسی ارشد مهندسی
     field:
-      en: Petroleum Engineering
-      fa: مهندسی نفت
+      en: Chemical Engineering
+      fa: مهندسی شیمی
     start_date: "2009-09"
     end_date: "2014-06"
     location: Tabriz, Iran

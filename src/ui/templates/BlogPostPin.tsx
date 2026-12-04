@@ -47,7 +47,7 @@ export function BlogPostPin({ locale, post }: Props) {
     <PinWall>
       <SiteHeader locale={locale} />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 lg:py-16">
+      <main id="main-content" className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 lg:py-16">
         <Link
           href={`/${locale}/blog`}
           className="font-display text-xs font-semibold tracking-[0.14em] text-slate uppercase hover:text-redline"

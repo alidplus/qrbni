@@ -14,7 +14,7 @@ const copy = {
     paragraphs: [
       "This is a personal public website. If you use the contact form, your name, contact details, and message are stored in NocoDB so I can reply.",
       "Cloudflare Turnstile protects the form from bots. Your IP may be processed during verification; a hashed form may be kept for abuse triage.",
-      "Cloudflare Web Analytics is used without advertising cookies.",
+      "Simple Analytics is used without advertising cookies.",
     ],
   },
   fa: {
@@ -22,7 +22,7 @@ const copy = {
     paragraphs: [
       "این سایت یک وب‌سایت شخصی عمومی است. اگر از فرم تماس استفاده کنید، نام، راه ارتباطی و پیام شما در NocoDB ذخیره می‌شود تا بتوانم پاسخ بدهم.",
       "برای جلوگیری از اسپم از Cloudflare Turnstile استفاده می‌شود. آدرس IP ممکن است هنگام تأیید Turnstile پردازش شود؛ نسخه هش‌شده برای عیب‌یابی نگهداری می‌شود.",
-      "از Cloudflare Web Analytics بدون کوکی‌های تبلیغاتی استفاده می‌شود.",
+      "از Simple Analytics بدون کوکی‌های تبلیغاتی استفاده می‌شود.",
     ],
   },
 } as const;

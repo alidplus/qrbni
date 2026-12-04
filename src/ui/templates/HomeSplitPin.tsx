@@ -20,6 +20,9 @@ type Copy = {
   fig: string;
   pitch: ReactNode;
   support: ReactNode;
+  availability: ReactNode;
+  coreStack: string;
+  stackItems: string[];
   experience: string;
   selectedExperience: string;
   services: string;
@@ -51,6 +54,26 @@ const copy: Record<Locale, Copy> = {
         product work. Not ticket hours.
       </>
     ),
+    availability: (
+      <>
+        Independent remote contractor or via EOR. Based in Tehran (UTC+3:30) with
+        full overlap with European business hours. 31-day notice. Open to relocation.
+      </>
+    ),
+    coreStack: "Core stack",
+    stackItems: [
+      "TypeScript",
+      "Node.js / NestJS",
+      "React",
+      "Vue",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "AWS / GCP / Cloudflare",
+      "GraphQL",
+      "REST APIs",
+      "DDD / TDD",
+    ],
     experience: "Experience",
     selectedExperience: "Selected delivery",
     services: "Services",
@@ -79,6 +102,26 @@ const copy: Record<Locale, Copy> = {
         نه فروش ساعت کاری.
       </>
     ),
+    availability: (
+      <>
+        پیمانکار مستقل راه دور یا از طریق EOR. مستقر در تهران (UTC+3:30) با همپوشانی
+        کامل با ساعات کاری اروپا. ۳۱ روز اطلاع. آماده نقل‌مکان.
+      </>
+    ),
+    coreStack: "استک اصلی",
+    stackItems: [
+      "TypeScript",
+      "Node.js / NestJS",
+      "React",
+      "Vue",
+      "PostgreSQL",
+      "MongoDB",
+      "Docker",
+      "AWS / GCP / Cloudflare",
+      "GraphQL",
+      "REST APIs",
+      "DDD / TDD",
+    ],
     experience: "سوابق",
     selectedExperience: "گزیده تحویل",
     services: "خدمات",
@@ -114,7 +157,7 @@ export function HomeSplitPin({ locale, experiences }: Props) {
         Mobile: reading column first (pitch + Book above the fold).
         Desktop: portrait stays col 1 (sticky), reading col 2 — via col-start, not DOM order.
       */}
-      <main className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(320px,0.88fr)_minmax(0,1.22fr)] lg:items-start">
+      <main id="main-content" className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(320px,0.88fr)_minmax(0,1.22fr)] lg:items-start">
         {/* Reading / Persuade — source-first for mobile Calendly */}
         <section className="flex flex-col gap-9 px-5 pb-8 pt-8 sm:gap-11 sm:px-10 sm:pt-10 lg:col-start-2 lg:row-start-1 lg:gap-11 lg:px-14 lg:py-16 xl:px-16">
           <div
@@ -131,6 +174,9 @@ export function HomeSplitPin({ locale, experiences }: Props) {
             <p className="max-w-prose text-base leading-relaxed text-slate sm:text-lg">
               {t.support}
             </p>
+            <p className="max-w-prose text-sm leading-relaxed text-slate/80">
+              {t.availability}
+            </p>
             {/* Distill: one secondary Contact beside Book — not also in Sections */}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
               <BookCta locale={locale} />
@@ -140,6 +186,22 @@ export function HomeSplitPin({ locale, experiences }: Props) {
               >
                 {t.contact}
               </Link>
+            </div>
+          </div>
+
+          <div className="border-y border-ink/12 py-5">
+            <h2 className="mb-4 font-display text-xs font-semibold uppercase tracking-[0.16em] text-ink">
+              {t.coreStack}
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {t.stackItems.map((tech) => (
+                <span
+                  key={tech}
+                  className="inline-flex items-center rounded-sm border border-ink/15 bg-paper px-2.5 py-1 font-display text-xs font-semibold uppercase tracking-[0.1em] text-slate"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
           </div>
 

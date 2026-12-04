@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { listExperienceTimeline } from "@/domains/cv";
 import { loadCms } from "@/server/cms";
+import { getFallbackExperience } from "@/server/fallback";
 import {
   breadcrumbJsonLd,
   localeAlternates,
@@ -45,6 +46,7 @@ export default async function ExperiencePage({ params }: Props) {
     `experience-timeline:${locale}`,
     () => listExperienceTimeline(locale),
     [],
+    () => getFallbackExperience(locale),
   );
 
   return (

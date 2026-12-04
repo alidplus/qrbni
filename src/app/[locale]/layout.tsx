@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { isIndexingEnabled, robotsForIndexing } from "@/server/seo";
+import { SkipToContent } from "@/ui/atoms";
 import { LocaleDocument } from "@/ui/molecules/LocaleDocument";
 import { SiteVisitBeacon } from "@/ui/molecules/Telemetry";
 import { SiteFooter } from "@/ui/organisms/SiteFooter";
@@ -29,6 +30,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <div className="flex min-h-full flex-1 flex-col">
       <LocaleDocument locale={locale} />
       <SiteVisitBeacon locale={locale} />
+      <SkipToContent locale={locale} />
       {children}
       <SiteFooter />
     </div>

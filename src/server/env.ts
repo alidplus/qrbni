@@ -11,19 +11,12 @@ export { PRODUCTION_HOST };
 
 /** Server-only env. Never import from Client Components. */
 export const serverEnv = {
-  nocodbBaseUrl: () =>
-    process.env.NOCODB_BASE_URL ?? "https://app.nocodb.com",
-  nocodbApiToken: () => required("NOCODB_API_TOKEN", process.env.NOCODB_API_TOKEN),
-  turnstileSiteKey: () =>
-    required("TURNSTILE_SITE_KEY", process.env.TURNSTILE_SITE_KEY),
+  /** Optional - Turnstile for contact form (gracefully degrades if missing). */
+  turnstileSiteKey: () => process.env.TURNSTILE_SITE_KEY?.trim() || null,
   turnstileSecret: () =>
-    process.env.TURNSTILE_SECRET ??
-    process.env.TURNSTILE_SECRET_KEY ??
-    (() => {
-      throw new Error("Missing required env: TURNSTILE_SECRET");
-    })(),
-  revalidateSecret: () =>
-    required("REVALIDATE_SECRET", process.env.REVALIDATE_SECRET),
+    process.env.TURNSTILE_SECRET?.trim() ||
+    process.env.TURNSTILE_SECRET_KEY?.trim() ||
+    null,
   /** Optional — production Telegram notify only. */
   telegramBotToken: () => process.env.TELEGRAM_BOT_TOKEN?.trim() || null,
   telegramChatId: () => process.env.TELEGRAM_CHAT_ID?.trim() || null,

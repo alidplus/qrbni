@@ -71,7 +71,8 @@ export function getAllBlogPosts(
   locale: Locale,
   options: { includeDrafts?: boolean } = {}
 ): BlogPostMeta[] {
-  const { includeDrafts = process.env.NODE_ENV !== "production" } = options;
+  // Show drafts only when explicitly enabled (preview deployments set SHOW_DRAFTS=1)
+  const { includeDrafts = process.env.SHOW_DRAFTS === "1" } = options;
   
   const files = getBlogFiles(locale);
   const blogDir = getBlogDirectory(locale);

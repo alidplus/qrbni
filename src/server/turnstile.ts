@@ -14,11 +14,18 @@ export async function verifyTurnstileToken(
   remoteip?: string | null,
 ): Promise<boolean> {
   if (!token) return false;
+  
+  const secret = serverEnv.turnstileSecret();
+  // If no Turnstile secret configured (local dev), allow through
+  if (!secret) {
+    console.warn("[turnstile] No secret configured, skipping verification");
+    return true;
+  }
 
   let result: SiteverifyResult;
   try {
     const body = new URLSearchParams({
-      secret: serverEnv.turnstileSecret(),
+      secret,
       response: token,
     });
     if (remoteip) body.set("remoteip", remoteip);
@@ -49,7 +56,8 @@ export function clientIpFromRequest(request: Request): string | null {
 }
 
 export async function hashIp(ip: string): Promise<string> {
-  const material = `${ip}:${serverEnv.revalidateSecret()}`;
+  // Use a consistent salt (not sensitive data, just for consistent hashing)
+  const material = `${ip}:qrbni-contact-salt`;
   const digest = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(material),

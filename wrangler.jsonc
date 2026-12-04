@@ -20,9 +20,7 @@
       "custom_domain": true
     }
   ],
-  "vars": {
-    "NOCODB_BASE_URL": "https://app.nocodb.com"
-  },
+  "vars": {},
   // KV cache (optional): Uncomment after creating namespaces with:
   //   wrangler kv namespace create CACHE --preview
   //   wrangler kv namespace create CACHE --env production
@@ -45,9 +43,7 @@
           "custom_domain": true
         }
       ],
-      "vars": {
-        "NOCODB_BASE_URL": "https://app.nocodb.com"
-      }
+      "vars": {}
       // KV cache (optional): Uncomment after creating namespaces (see top-level comment).
       // "kv_namespaces": [
       //   {

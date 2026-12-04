@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
-import type { ExperienceEntry } from "@/domains/cv";
+import type { ExperienceEntry } from "@/lib/yaml-data";
 import {
   Crosshair,
   FigLabel,

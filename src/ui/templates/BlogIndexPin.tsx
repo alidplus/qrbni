@@ -101,9 +101,9 @@ export function BlogIndexPin({ locale, posts }: Props) {
                       </time>
                     ) : null}
                   </div>
-                  {post.excerpt ? (
+                  {post.description ? (
                     <p className="mt-3 max-w-prose text-base leading-relaxed text-slate">
-                      {post.excerpt}
+                      {post.description}
                     </p>
                   ) : null}
                   <Link

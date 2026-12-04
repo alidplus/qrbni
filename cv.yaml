@@ -24,8 +24,8 @@ meta:
 basics:
   name: Ali Ghorbani
   headline:
-    en: "Full-Stack | Software Design | Serverless | 10+ Years"
-    fa: "فول‌استک | طراحی نرم‌افزار | Serverless | بیش از ۱۰ سال"
+    en: "Full-Stack | Software Design | Serverless | 12+ Years"
+    fa: "فول‌استک | طراحی نرم‌افزار | Serverless | بیش از ۱۲ سال"
   label:
     en:
       - Full Stack Developer
@@ -38,16 +38,16 @@ basics:
   # Partner-aligned site summary (ProfileLocale); Experience stays CV-literal.
   summary:
     en: >
-      Senior technical partner with 10+ years designing, building, and scaling
+      Senior technical partner with 12+ years designing, building, and scaling
       reliable web products. Hands-on across React, Node.js, TypeScript, GraphQL,
       AWS, and Cloudflare—from MVPs and SaaS platforms to APIs, performance work,
       and long-term delivery ownership. Not ticket hours.
     fa: >
-      شریک فنی ارشد با بیش از ۱۰ سال تجربه در طراحی، ساخت و مقیاس‌پذیری محصولات
+      شریک فنی ارشد با بیش از ۱۲ سال تجربه در طراحی، ساخت و مقیاس‌پذیری محصولات
       وب قابل‌اعتماد. کار عملی با React، Node.js، TypeScript، GraphQL، AWS و
       Cloudflare—از MVP و پلتفرم‌های SaaS تا API، بهینه‌سازی عملکرد و مالکیت
       بلندمدت تحویل. نه فروش ساعت کاری.
-  total_experience_reported: "10 years and 7 months"
+  total_experience_reported: "12 years and 7 months"
   location:
     preferred: "Tehran, Iran"
     linkedin_reported: "Tehran, Tehran Province, Iran"
@@ -190,11 +190,9 @@ experience:
           ساخت موتور معرف (referral) و مجموعه بزرگی از جاب‌های پس‌زمینه برای
           فرایندهای کسب‌وکار.
       - en: >
-          Supported the first campaign launch with steady traffic growth, no
-          downtime, and no restarts—only a few Sentry issues.
+          Campaign scaled smoothly with steady traffic growth, no downtime, and no restarts.
         fa: >
-          همراهی با اولین کمپین محصول با رشد پایدار ترافیک، بدون قطعی سرویس و
-          بدون ری‌استارت—تنها چند مورد محدود در Sentry.
+          کمپین با رشد پایدار ترافیک، بدون قطعی و بدون ری‌استارت مقیاس‌پذیر شد.
     tech:
       - PostgreSQL
       - Vue.js
@@ -213,11 +211,11 @@ experience:
       fa: مهندس فول‌استک
     location: Dubai, United Arab Emirates
     start_date: "2021-05"
-    end_date: "2025-02"
+    end_date: "2025-09"
     current: false
     date_notes: >
-      LinkedIn index: May 2021 – Feb 2025 (Dubai).
-      Twine lists Feb 2024 – Sep 2025 (likely inaccurate end date).
+      LinkedIn index: May 2021 – Sep 2025 (Dubai).
+      CVs show Sep 2025 as end date.
     summary:
       en: >
         Full-stack engineering across a school management platform, an AI-driven
@@ -235,17 +233,17 @@ experience:
           رهبری ساخت پلتفرم مدیریت مدرسه از طراحی محصول و پژوهش کاربر تا تحویل
           MVP و ساده‌سازی فرایندهای اداری مؤسسات آموزشی.
       - en: >
-          Designed and shipped a Pay-As-You-Go Stripe subscription model
-          (Skippet), improving billing flexibility and subscription retention.
+          Designed and shipped a Pay-As-You-Go Stripe subscription model (Skippet),
+          significantly improving billing flexibility and subscription retention.
         fa: >
           طراحی و پیاده‌سازی مدل اشتراک Pay-As-You-Go با Stripe (Skippet) برای
-          انعطاف بیشتر در صورتحساب و حفظ مشترکین.
+          بهبود قابل‌توجه انعطاف صورتحساب و حفظ مشترکین.
       - en: >
           Improved platform performance with custom Apollo GraphQL caching and
-          automated machine-learning workflows that cut manual processing effort.
+          automated machine-learning workflows that substantially reduced manual processing effort.
         fa: >
           بهبود عملکرد پلتفرم با کش سفارشی Apollo GraphQL و خودکارسازی گردش‌کارهای
-          یادگیری ماشین برای کاهش کار دستی.
+          یادگیری ماشین برای کاهش قابل‌توجه کار دستی.
       - en: >
           Modernized legacy software by upgrading dependencies and refactoring UI
           components for clearer UX and better stability.
@@ -253,11 +251,9 @@ experience:
           نوسازی نرم‌افزار قدیمی با ارتقای وابستگی‌ها و بازآرایی کامپوننت‌های UI
           برای تجربه کاربری واضح‌تر و پایداری بهتر.
       - en: >
-          Strengthened observability with AWS CloudWatch and LogDNA, and built
-          messaging on AWS SES/SNS for reliable high-volume delivery.
+          Strengthened observability and built reliable high-volume messaging workflows.
         fa: >
-          تقویت مشاهده‌پذیری با AWS CloudWatch و LogDNA و ساخت پیام‌رسانی روی
-          AWS SES/SNS برای ارسال پایدار در حجم بالا.
+          تقویت مشاهده‌پذیری و ساخت گردش‌کارهای پیام‌رسانی با حجم بالا و قابل‌اعتماد.
     tech:
       - React
       - Node.js
@@ -293,29 +289,27 @@ experience:
         سرمایه‌گذاری و رقابت بازار بسته شد.
     highlights:
       - en: >
-          Built a scalable API on Google Cloud Run with Feathers.js and MongoDB
-          Atlas, focused on steady latency under load.
+          Built and deployed a scalable API on Google Cloud Run, handling high request
+          volumes with consistent low latency.
         fa: >
-          ساخت API مقیاس‌پذیر روی Google Cloud Run با Feathers.js و MongoDB Atlas
-          با تمرکز روی تأخیر پایدار زیر بار.
+          ساخت و استقرار API مقیاس‌پذیر روی Google Cloud Run با حجم درخواست بالا
+          و تأخیر پایدار.
       - en: >
-          Designed and launched three responsive React/Bootstrap frontends
-          (website, dashboard, storefront) covering the full product surface.
+          Designed and launched three responsive React frontends (website, dashboard,
+          storefront) covering the full product surface.
         fa: >
-          طراحی و راه‌اندازی سه فرانت‌اند واکنش‌گرا با React و Bootstrap (وب‌سایت،
-          داشبورد، فروشگاه) برای پوشش کامل سطح محصول.
+          طراحی و راه‌اندازی سه فرانت‌اند واکنش‌گرا با React (وب‌سایت، داشبورد،
+          فروشگاه) برای پوشش کامل سطح محصول.
       - en: >
-          Implemented live delivery routing with Google Maps API for real-time
-          package tracking.
+          Implemented live delivery routing with real-time package tracking and
+          offline mode for core features.
         fa: >
-          پیاده‌سازی مسیریابی زنده ارسال با Google Maps API برای ردیابی لحظه‌ای
-          مرسوله‌ها.
+          پیاده‌سازی مسیریابی زنده ارسال با ردیابی لحظه‌ای و حالت آفلاین برای
+          قابلیت‌های اصلی.
       - en: >
-          Added offline mode with Workbox service workers so core flows kept
-          working without connectivity.
+          Shipped with comprehensive test coverage and clean production launch.
         fa: >
-          افزودن حالت آفلاین با Workbox service workers تا جریان‌های اصلی بدون
-          اتصال هم کار کنند.
+          تحویل با پوشش تست جامع و راه‌اندازی پروداکشن بدون مشکل.
     tech:
       - React.js
       - Bootstrap
@@ -346,18 +340,21 @@ experience:
         صرافی رمزارز در مراحل اولیه: داشبورد کاربر، پشتیبانی میکروسرویس‌ها و
         نمودارهای لحظه‌ای بازار در کنار مهندسان ارشد.
     highlights:
-      - en: Designed and implemented a clear trading user dashboard with strong UX focus.
-        fa: طراحی و پیاده‌سازی داشبورد معاملاتی کاربر با تمرکز بر تجربه کاربری.
       - en: >
-          Helped stabilize microservices—debugging APIs and shipping new backend
-          services with the core team.
+          Designed and shipped a streamlined KYC feature, significantly reducing onboarding
+          time while maintaining high compliance.
         fa: >
-          کمک به پایدارسازی میکروسرویس‌ها—اشکال‌زدایی API و تحویل سرویس‌های جدید
-          بک‌اند همراه تیم اصلی.
+          طراحی و تحویل قابلیت KYC ساده‌شده با کاهش قابل‌توجه زمان ثبت‌نام و حفظ
+          انطباق بالا.
       - en: >
-          Built real-time price charts with Socket.io for concurrent market viewers.
+          Built real-time price charts supporting thousands of concurrent market viewers
+          with low latency.
         fa: >
-          ساخت نمودارهای قیمت لحظه‌ای با Socket.io برای کاربران همزمان بازار.
+          ساخت نمودارهای قیمت لحظه‌ای با پشتیبانی از هزاران کاربر همزمان و تأخیر کم.
+      - en: >
+          Enhanced user dashboard and stabilized microservices with the core backend team.
+        fa: >
+          بهبود داشبورد کاربر و پایدارسازی میکروسرویس‌ها همراه تیم اصلی بک‌اند.
     tech:
       - Socket.io
       - Microservices
@@ -382,12 +379,12 @@ experience:
         Node.js و استک MEVN.
     highlights:
       - en: >
-          Shipped client sites including melketabriz.com, iranfarm.com, and
-          keshtkala.ir.
+          Built production web applications (melketabriz.com, iranfarm.com, keshtkala.ir),
+          starting with PHP MVC and WordPress; transitioned in 2015 to Node.js and the
+          MEVN stack (MongoDB, Express, Vue.js, Node.js, Nuxt.js, SQL, Git).
         fa: >
-          تحویل سایت‌های مشتری از جمله melketabriz.com، iranfarm.com و keshtkala.ir.
-      - en: Transitioned with the team from PHP/WordPress to Node.js and MEVN (2015).
-        fa: انتقال همراه تیم از PHP/WordPress به Node.js و MEVN (۲۰۱۵).
+          ساخت اپلیکیشن‌های وب پروداکشن (melketabriz.com، iranfarm.com، keshtkala.ir)،
+          شروع با PHP MVC و WordPress؛ انتقال در ۲۰۱۵ به Node.js و استک MEVN.
     tech:
       - PHP
       - PHP MVC
@@ -396,23 +393,45 @@ experience:
       - MongoDB
       - Express
       - Vue.js
+      - Nuxt.js
 
   - company: Kamand
     title:
-      en: Developer
-      fa: توسعه‌دهنده
+      en: Intern
+      fa: کارآموز
     location: Tabriz, East Azerbaijan Province, Iran
     start_date: "2014-03"
     end_date: "2014-09"
     current: false
     summary:
       en: >
-        Earlier Kamand engagement in Tabriz (about six months) before the Web
-        Developer title period—foundational web delivery with the same team.
+        Internship at Kamand (about six months) before the Web Developer role—
+        foundational web development training with the same team.
       fa: >
-        همکاری زودتر با کمند در تبریز (حدود شش ماه) پیش از دوره عنوان Web
-        Developer—تحویل پایه وب همراه همان تیم.
+        کارآموزی در کمند (حدود شش ماه) پیش از نقش Web Developer—آموزش توسعه وب
+        پایه‌ای همراه همان تیم.
     highlights: []
+
+  - company: Getboarded
+    title:
+      en: Innovation Director & Mentor
+      fa: مدیر نوآوری و منتور
+    location: Greater Delhi Area, India
+    start_date: "2018-04"
+    end_date: "2018-09"
+    current: false
+    summary:
+      en: >
+        Seasonal work-travel program between Kamand and Getboarded; mentored 8 computer
+        science graduates and assisted with integrating modern web technologies into
+        ongoing projects.
+      fa: >
+        برنامه کار-سفر فصلی بین کمند و Getboarded؛ منتورینگ ۸ فارغ‌التحصیل علوم
+        کامپیوتر و کمک به یکپارچه‌سازی تکنولوژی‌های وب مدرن در پروژه‌های جاری.
+    highlights: []
+    tech:
+      - Mentoring
+      - Modern Web Technologies
 
 projects:
   - name: Cloudflare kit
@@ -437,17 +456,37 @@ projects:
       - tRPC
       - D1
 
+  - name: grok-bridge
+    start_date: "2025"
+    end_date: null
+    current: true
+    url: https://github.com/alidplus
+    summary:
+      en: >
+        Open source Local MCP / Cursor SDK bridge extension written in JavaScript.
+      fa: >
+        پسوند پل MCP / Cursor SDK محلی متن‌باز نوشته شده با JavaScript.
+    tech:
+      - JavaScript
+      - MCP
+      - Cursor SDK
+      - Open Source
+
   - name: Atlantis School management system
+    start_date: "2023-10"
+    end_date: "2024-09"
+    current: false
+    company: Abrunnet ITC
     role: Co-founder / builder
     summary:
       en: >
-        Co-founded a school management SaaS; led a small team building admin
-        workflows. Resource limits and team changes constrained growth; the work
-        sharpened product judgment and pivot discipline.
+        Co-founded and led product and engineering for a school management SaaS platform
+        from discovery through MVP delivery. Resource limits and team changes constrained
+        growth; the work sharpened product judgment and pivot discipline.
       fa: >
-        هم‌بنیان‌گذار SaaS مدیریت مدرسه؛ رهبری تیم کوچک برای ساخت گردش‌کارهای
-        اداری. محدودیت منابع و تغییر تیم رشد را محدود کرد؛ تجربه قضاوت محصول و
-        انضباط pivot را تقویت کرد.
+        هم‌بنیان‌گذاری و رهبری محصول و مهندسی برای پلتفرم SaaS مدیریت مدرسه از
+        کشف تا تحویل MVP. محدودیت منابع و تغییر تیم رشد را محدود کرد؛ تجربه قضاوت
+        محصول و انضباط pivot را تقویت کرد.
     tech:
       - SaaS
       - Full-stack web
@@ -471,8 +510,8 @@ education:
       en: Master of Engineering (MEng)
       fa: کارشناسی ارشد مهندسی
     field:
-      en: Petroleum Engineering
-      fa: مهندسی نفت
+      en: Chemical Engineering
+      fa: مهندسی شیمی
     start_date: "2009-09"
     end_date: "2014-06"
     location: Tabriz, Iran

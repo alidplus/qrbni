@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { listServiceCatalog } from "@/domains/services";
 import { loadCms } from "@/server/cms";
+import { getFallbackServices } from "@/server/fallback";
 import {
   breadcrumbJsonLd,
   localeAlternates,
@@ -13,7 +14,7 @@ import {
 import { JsonLdScript } from "@/ui/molecules/JsonLd";
 import { ServicesPin } from "@/ui/templates/ServicesPin";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 900; // 15 minutes
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -46,6 +47,7 @@ export default async function ServicesPage({ params }: Props) {
     `service-catalog:${locale}`,
     () => listServiceCatalog(locale),
     [],
+    () => getFallbackServices(locale),
   );
 
   const offerings = catalog.flatMap((group) =>

@@ -23,6 +23,12 @@
   "vars": {
     "NOCODB_BASE_URL": "https://app.nocodb.com"
   },
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "preview_id_placeholder"
+    }
+  ],
   "env": {
     "production": {
       "name": "qrbni",
@@ -36,8 +42,17 @@
       ],
       "vars": {
         "NOCODB_BASE_URL": "https://app.nocodb.com"
-      }
+      },
+      "kv_namespaces": [
+        {
+          "binding": "CACHE",
+          "id": "production_id_placeholder"
+        }
+      ]
     }
   }
-  // Add KV/R2 ISR bindings when enabling on-demand revalidation at scale.
+  // KV bindings above are placeholders. Ali must create KV namespaces:
+  // wrangler kv:namespace create CACHE --preview
+  // wrangler kv:namespace create CACHE --env production
+  // Then replace preview_id_placeholder and production_id_placeholder with the actual IDs.
 }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { listExperienceTimeline } from "@/domains/cv";
 import { loadCms } from "@/server/cms";
+import { getFallbackExperience } from "@/server/fallback";
 import {
   breadcrumbJsonLd,
   localeAlternates,
@@ -17,8 +18,7 @@ import {
 import { JsonLdScript } from "@/ui/molecules/JsonLd";
 import { HomeSplitPin } from "@/ui/templates/HomeSplitPin";
 
-/** Request-time CMS — avoid build-time NocoDB fan-out / 429 timeouts. */
-export const dynamic = "force-dynamic";
+export const revalidate = 900; // 15 minutes; on-demand via webhooks in production
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -52,6 +52,7 @@ export default async function HomePage({ params }: Props) {
     `experience-timeline:${locale}:home`,
     () => listExperienceTimeline(locale, 8),
     [],
+    () => getFallbackExperience(locale, 8),
   );
 
   return (

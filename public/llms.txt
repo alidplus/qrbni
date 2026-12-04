@@ -1,12 +1,15 @@
 # Ali Ghorbani
 
-> Senior technical partner at qrbni.dev — helps startups and businesses design, build, and scale reliable web products (architecture, delivery, long-term partnership). Based in Tehran, Iran. Site available in English (`/en`) and Persian (`/fa`, RTL).
+> Senior technical partner at qrbni.dev with 12+ years — helps startups and businesses design, build, and scale reliable web products (architecture, delivery, long-term partnership). Based in Tehran, Iran (UTC+3:30). Independent remote contractor with full overlap with European business hours; open to relocation. Site available in English (`/en`) and Persian (`/fa`, RTL).
 
 Name: Ali Ghorbani  
 Site: https://qrbni.dev  
 Roles: technical partner, full-stack engineer  
+Experience: 12+ years (since 2014)
 Focus: web architecture, product delivery, production reliability  
-Open to: partnership conversations, senior build/architecture roles, remote work, and relocation
+Location: Tehran, Iran (UTC+3:30)
+Availability: Independent remote contractor or via EOR, 31-day notice, full overlap with European business hours
+Open to: partnership conversations, senior/lead full-stack/backend/frontend roles, remote work, and relocation
 
 ## Pages
 

@@ -75,7 +75,7 @@ export function ContactPin({ locale, siteKey, privacyOpen = false }: Props) {
     <PinWall>
       <SiteHeader locale={locale} />
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-5 py-12 sm:px-8 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-14 lg:py-16">
+      <main id="main-content" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-5 py-12 sm:px-8 lg:grid lg:max-w-6xl lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-14 lg:py-16">
         <section className="flex flex-col gap-8">
           <div>
             <div className="mb-5 flex items-center gap-3">

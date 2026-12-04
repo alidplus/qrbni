@@ -8,3 +8,4 @@ export { RegistrationMarks } from "./RegistrationMarks";
 export { RedlineEm, TitleBlockMeta, FigLabel } from "./TitleBlock";
 export { Crosshair } from "./Crosshair";
 export { PortraitPlate } from "./PortraitPlate";
+export { SkipToContent } from "./SkipToContent";

@@ -49,7 +49,7 @@ export function BlogIndexPin({ locale, posts }: Props) {
     <PinWall>
       <SiteHeader locale={locale} />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 lg:py-16">
+      <main id="main-content" className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 lg:py-16">
         <header>
           <h1 className="font-display text-4xl font-bold tracking-[-0.02em] text-ink uppercase sm:text-5xl">
             {t.title}

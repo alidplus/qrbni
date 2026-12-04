@@ -71,7 +71,7 @@ export function ExperiencePin({ locale, entries }: Props) {
     <PinWall>
       <SiteHeader locale={locale} />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 lg:py-16">
+      <main id="main-content" className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 lg:py-16">
         <header className="max-w-2xl">
           <div className="mb-5 flex items-center gap-3">
             <span

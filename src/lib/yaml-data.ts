@@ -1,12 +1,10 @@
 /**
- * Load CV and services data directly from yaml files (build-time only).
- * No runtime API calls - everything is static.
+ * Load CV and services data from pre-compiled static data.
+ * No runtime API calls, no filesystem access - everything is static.
  */
 
-import fs from "fs";
-import path from "path";
-import { load as yamlLoad } from "js-yaml";
 import type { Locale } from "@/i18n/config";
+import { cvData, servicesData } from "./static-data";
 
 type CvData = {
   basics: {
@@ -80,26 +78,7 @@ export type ServiceCategoryGroup = {
   services: ServiceOffering[];
 };
 
-let cvDataCache: CvData | null = null;
-let servicesDataCache: ServicesData | null = null;
-
-function loadCvYaml(): CvData {
-  if (cvDataCache) return cvDataCache;
-
-  const cvPath = path.join(process.cwd(), "cv.yaml");
-  const content = fs.readFileSync(cvPath, "utf8");
-  cvDataCache = yamlLoad(content) as CvData;
-  return cvDataCache;
-}
-
-function loadServicesYaml(): ServicesData {
-  if (servicesDataCache) return servicesDataCache;
-
-  const servicesPath = path.join(process.cwd(), "content", "services.yaml");
-  const content = fs.readFileSync(servicesPath, "utf8");
-  servicesDataCache = yamlLoad(content) as ServicesData;
-  return servicesDataCache;
-}
+// No runtime file loading - data is pre-compiled at build time
 
 /**
  * Get experience timeline from cv.yaml
@@ -108,7 +87,7 @@ export function getExperienceTimeline(
   locale: Locale,
   limit = 50,
 ): ExperienceEntry[] {
-  const data = loadCvYaml();
+  const data = cvData as unknown as CvData;
 
   return (data.experience || [])
     .slice(0, limit)
@@ -135,7 +114,7 @@ export function getExperienceTimeline(
  * Get services catalog from content/services.yaml
  */
 export function getServicesCatalog(locale: Locale): ServiceCategoryGroup[] {
-  const data = loadServicesYaml();
+  const data = servicesData as unknown as ServicesData;
 
   return (data.categories || []).map((cat, catIndex) => ({
     id: catIndex + 1,

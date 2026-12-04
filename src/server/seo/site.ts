@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import type { Locale } from "@/i18n/config";
-import { getSiteSettings } from "@/domains/cv";
 import { serverEnv } from "@/server/env";
 
 export const SITE_URL = "https://qrbni.dev";
@@ -83,17 +82,11 @@ export function pageTwitter(input: {
   };
 }
 
-/** Preview host always off; otherwise honor SiteSettings.indexing_enabled (default true). */
+/** Preview host always off; production always on. */
 export async function isIndexingEnabled(): Promise<boolean> {
   const host = (await headers()).get("host");
   if (serverEnv.isPreviewHost(host)) return false;
-  try {
-    const settings = await getSiteSettings();
-    if (settings && settings.indexing_enabled === false) return false;
-    return true;
-  } catch {
-    return true;
-  }
+  return true;
 }
 
 export function robotsForIndexing(indexing: boolean): Metadata["robots"] {

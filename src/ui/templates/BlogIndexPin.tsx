@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
-import type { BlogListItem } from "@/domains/blog";
+import type { BlogPostMeta } from "@/lib/mdx";
 import { PinSheet, PinWall } from "@/ui/atoms";
 import { SiteHeader } from "@/ui/organisms/SiteHeader";
 
@@ -28,7 +28,7 @@ const copy: Record<Locale, Copy> = {
 
 type Props = {
   locale: Locale;
-  posts: BlogListItem[];
+  posts: BlogPostMeta[];
 };
 
 function formatDate(value: string | null, locale: Locale): string | null {
@@ -72,10 +72,10 @@ export function BlogIndexPin({ locale, posts }: Props) {
         ) : (
           <ul className="mt-14 space-y-4">
             {posts.map((post, i) => {
-              const dateLabel = formatDate(post.publishedAt, locale);
+              const dateLabel = formatDate(post.date, locale);
               return (
                 <PinSheet
-                  key={post.id}
+                  key={post.slug}
                   as="li"
                   className="px-6 py-6 sm:px-8"
                   rotate={i % 2 === 0 ? -0.35 : 0.4}
@@ -94,7 +94,7 @@ export function BlogIndexPin({ locale, posts }: Props) {
                     </h2>
                     {dateLabel ? (
                       <time
-                        dateTime={post.publishedAt ?? undefined}
+                        dateTime={post.date}
                         className="font-display text-[0.7rem] font-semibold tracking-[0.12em] text-slate uppercase"
                       >
                         {dateLabel}

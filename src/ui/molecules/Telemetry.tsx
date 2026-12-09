@@ -7,7 +7,12 @@ export type TelemetryEvent = "new_visitor" | "meeting_click";
 
 function canTrackClient(): boolean {
   if (typeof window === "undefined") return false;
-  return window.location.hostname === PRODUCTION_HOST;
+  if (window.location.hostname !== PRODUCTION_HOST) return false;
+  
+  // Skip tracking if webdriver is detected (automated browsers)
+  if (navigator.webdriver === true) return false;
+  
+  return true;
 }
 
 /** Client-side beacon — server still re-checks production + secrets. */

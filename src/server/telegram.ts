@@ -100,11 +100,14 @@ export function formatTelemetryTelegram(parts: {
     meeting_click: "📅 Meeting click",
   } as const;
 
+  // Show "direct" when no referrer
+  const referrerDisplay = parts.referrer || "direct";
+
   return [
     `${titles[parts.event]} · ${PRODUCTION_HOST}`,
     parts.path ? `Path: ${parts.path}` : null,
     parts.locale ? `Locale: ${parts.locale}` : null,
-    parts.referrer ? `Referrer: ${parts.referrer}` : null,
+    `Referrer: ${referrerDisplay}`,
     ...(parts.visitor ? formatVisitorTelegramLines(parts.visitor) : []),
   ]
     .filter((line) => line != null)

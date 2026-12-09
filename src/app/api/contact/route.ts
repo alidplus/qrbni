@@ -81,6 +81,7 @@ export async function POST(request: Request) {
 
   const host = hostFromRequest(request);
   const visitor = visitorFromRequest(request);
+  visitor.ipAddress = ip || undefined;
 
   notifyTelegram({
     host,

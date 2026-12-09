@@ -10,6 +10,7 @@ export type VisitorContext = {
   country?: string;
   city?: string;
   userAgent?: string;
+  ipAddress?: string;
 };
 
 function readVisitorCookie(cookieHeader: string | null): string | null {
@@ -79,7 +80,7 @@ export function formatVisitorTelegramLines(visitor: VisitorContext): string[] {
       : visitor.country || visitor.city || undefined;
 
   return [
-    `Visitor: ${visitor.visitorId}${visitor.isNewVisitor ? " (🆕 New)" : ""}`,
+    visitor.ipAddress ? `IP: ${visitor.ipAddress}` : null,
     geo ? `Geo: ${geo}` : null,
     visitor.userAgent ? `UA: ${visitor.userAgent}` : null,
   ].filter((line): line is string => Boolean(line));

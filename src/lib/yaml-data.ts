@@ -133,3 +133,49 @@ export function getServicesCatalog(locale: Locale): ServiceCategoryGroup[] {
     })),
   }));
 }
+
+export type ProjectEntry = {
+  id: number;
+  name: string;
+  url: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  current: boolean;
+  summary: string | null;
+  tech: string[];
+};
+
+type ProjectData = {
+  projects?: Array<{
+    name: string;
+    start_date?: string | null;
+    end_date?: string | null;
+    current?: boolean;
+    url?: string | null;
+    summary?: { en?: string; fa?: string };
+    tech?: string[];
+  }>;
+};
+
+/**
+ * Get featured projects from cv.yaml
+ */
+export function getFeaturedProjects(
+  locale: Locale,
+  limit = 3,
+): ProjectEntry[] {
+  const data = cvData as unknown as ProjectData;
+
+  return (data.projects || [])
+    .slice(0, limit)
+    .map((project, index) => ({
+      id: index + 1,
+      name: project.name,
+      url: project.url ?? null,
+      startDate: project.start_date ?? null,
+      endDate: project.end_date ?? null,
+      current: Boolean(project.current),
+      summary: project.summary?.[locale] ?? project.summary?.en ?? null,
+      tech: project.tech ?? [],
+    }));
+}

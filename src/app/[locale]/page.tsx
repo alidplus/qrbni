@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
-import { getExperienceTimeline } from "@/lib/yaml-data";
+import { getExperienceTimeline, getFeaturedProjects } from "@/lib/yaml-data";
 import {
   breadcrumbJsonLd,
   localeAlternates,
@@ -45,6 +45,7 @@ export default async function HomePage({ params }: Props) {
   const locale = raw;
 
   const experiences = getExperienceTimeline(locale, 8);
+  const projects = getFeaturedProjects(locale, 3);
 
   return (
     <>
@@ -61,7 +62,7 @@ export default async function HomePage({ params }: Props) {
           ]),
         ]}
       />
-      <HomeSplitPin locale={locale} experiences={experiences} />
+      <HomeSplitPin locale={locale} experiences={experiences} projects={projects} />
     </>
   );
 }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
-import type { ExperienceEntry } from "@/lib/yaml-data";
+import type { ExperienceEntry, ProjectEntry } from "@/lib/yaml-data";
 import {
   Crosshair,
   FigLabel,
@@ -25,6 +25,7 @@ type Copy = {
   stackItems: string[];
   experience: string;
   selectedExperience: string;
+  selectedProjects: string;
   services: string;
   blog: string;
   contact: string;
@@ -76,6 +77,7 @@ const copy: Record<Locale, Copy> = {
     ],
     experience: "Experience",
     selectedExperience: "Selected delivery",
+    selectedProjects: "Featured projects",
     services: "Services",
     blog: "Blog",
     contact: "Contact",
@@ -124,6 +126,7 @@ const copy: Record<Locale, Copy> = {
     ],
     experience: "سوابق",
     selectedExperience: "گزیده تحویل",
+    selectedProjects: "پروژه‌های برگزیده",
     services: "خدمات",
     blog: "بلاگ",
     contact: "تماس",
@@ -137,6 +140,7 @@ const copy: Record<Locale, Copy> = {
 type Props = {
   locale: Locale;
   experiences: ExperienceEntry[];
+  projects: ProjectEntry[];
 };
 
 /** Prefer a real highlight (outcome) over résumé-title framing. */
@@ -144,7 +148,7 @@ function deliveryLine(entry: ExperienceEntry): string | null {
   return entry.highlights[0] ?? entry.summary ?? null;
 }
 
-export function HomeSplitPin({ locale, experiences }: Props) {
+export function HomeSplitPin({ locale, experiences, projects }: Props) {
   const t = copy[locale];
   const selected = experiences.slice(0, 3);
   const timelineHref = `/${locale}/experience`;
@@ -288,6 +292,72 @@ export function HomeSplitPin({ locale, experiences }: Props) {
                           ) : null}
                         </PinSheet>
                       </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ) : null}
+
+          {projects.length > 0 ? (
+            <div>
+              <h2 className="mb-6 font-display text-sm font-semibold uppercase tracking-[0.16em] text-ink">
+                {t.selectedProjects}
+              </h2>
+              <ol className="space-y-4">
+                {projects.map((project, i) => {
+                  const range = [
+                    project.startDate,
+                    project.endDate || (project.current ? t.present : null),
+                  ]
+                    .filter(Boolean)
+                    .join(" – ");
+
+                  return (
+                    <li key={project.id}>
+                      <PinSheet
+                        as="div"
+                        className="px-5 py-5 sm:px-6"
+                        rotate={i % 2 === 0 ? 0.4 : -0.5}
+                        settleDelayMs={150 + i * 80}
+                        tapes="strip"
+                        registration={false}
+                        insetRule={false}
+                      >
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          {project.url ? (
+                            <a
+                              href={project.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-display text-lg font-semibold uppercase tracking-[0.03em] text-ink hover:text-redline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-redline"
+                            >
+                              {project.name}
+                            </a>
+                          ) : (
+                            <p className="font-display text-lg font-semibold uppercase tracking-[0.03em] text-ink">
+                              {project.name}
+                            </p>
+                          )}
+                          {range ? (
+                            <p className="font-display text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-slate">
+                              {range}
+                            </p>
+                          ) : null}
+                        </div>
+
+                        {project.summary ? (
+                          <p className="mt-3 max-w-prose text-base leading-relaxed text-slate">
+                            {project.summary}
+                          </p>
+                        ) : null}
+
+                        {project.tech.length > 0 ? (
+                          <p className="mt-4 font-display text-[0.65rem] font-semibold uppercase tracking-[0.1em] text-slate">
+                            {project.tech.join(" · ")}
+                          </p>
+                        ) : null}
+                      </PinSheet>
                     </li>
                   );
                 })}
